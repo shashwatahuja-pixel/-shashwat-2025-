@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shashwat Ahuja — 2025 Annual Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+/* ═══ RESET & BASE ═══ */
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;background:#07070F;color:#EEE8FF;font-family:'Plus Jakarta Sans',sans-serif;}
+
+/* ═══ TAB BAR ═══ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:5000;
+  height:52px;background:rgba(7,7,15,.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;padding:0 16px;gap:4px;
+}
+.tb-brand{display:flex;align-items:center;gap:8px;padding:6px 12px;margin-right:8px;}
+.tb-dot{width:8px;height:8px;border-radius:50%;background:#F5B800;box-shadow:0 0 8px #F5B800;}
+.tb-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#F5B800;}
+.tb-btn{
+  display:flex;align-items:center;gap:7px;padding:7px 16px;border-radius:10px;
+  border:none;background:none;color:rgba(238,232,255,.45);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .2s;
+}
+.tb-btn:hover{background:rgba(255,255,255,.05);color:#EEE8FF;}
+.tb-btn.on.t1{background:rgba(245,184,0,.14);color:#F5B800;}
+.tb-btn.on.t2{background:rgba(0,212,160,.1);color:#00D4A0;}
+.tb-btn.on.t3{background:rgba(144,96,255,.1);color:#9060FF;}
+.tb-dot2{width:6px;height:6px;border-radius:50%;}
+.t1 .tb-dot2{background:#F5B800;} .t2 .tb-dot2{background:#00D4A0;} .t3 .tb-dot2{background:#9060FF;}
+
+/* ═══ VIEW PANELS ═══ */
+.view{
+  position:fixed;top:52px;left:0;right:0;bottom:0;
+  display:none;overflow:hidden;
+}
+.view.on{display:block;}
+
+/* ═══ WRAPPED VIEW ═══ */
+.vw-scroll{
+  width:100%;height:100%;overflow-y:scroll;
+  scroll-snap-type:y mandatory;scroll-behavior:smooth;
+}
+.vw{position:relative;}
+
+/* ═══ DASHBOARD VIEW ═══ */
+.vd{width:100%;height:100%;overflow:hidden;}
+.vd-host{height:100%;}
+.vd .shell{display:flex;height:100%;}
+.vd .sidebar{
+  width:240px;flex-shrink:0;background:#0E0E1A;
+  border-right:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;
+  position:relative;height:100%;z-index:100;overflow-y:auto;
+}
+.vd .main{flex:1;overflow-y:auto;overflow-x:hidden;}
+
+/* ═══ STOCK VIEW ═══ */
+.vs{width:100%;height:100%;overflow-y:auto;padding:28px;}
+
+/* Wrapped scoped styles */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.vw-scroll { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+.vw-scroll { font-family: 'Plus Jakarta Sans', sans-serif; background: #080810; color: #fff; overflow-x: hidden; }
+
+.vw section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: flex; align-items: center; justify-content: center;
+  padding: 50px 20px;
+  position: relative; overflow: hidden;
+}
+
+.w { width: 100%; max-width: 860px; position: relative; z-index: 3; }
+
+/* ── TYPOGRAPHY ── */
+.tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 4px;
+  margin-bottom: 22px;
+}
+.d1 { font-family: 'Syne', sans-serif; font-size: clamp(52px,10vw,100px); font-weight: 800; line-height: .92; letter-spacing: -3px; }
+.d2 { font-family: 'Syne', sans-serif; font-size: clamp(36px,6vw,64px); font-weight: 800; line-height: 1; letter-spacing: -2px; }
+.d3 { font-family: 'Syne', sans-serif; font-size: clamp(28px,4.5vw,48px); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; }
+.body { font-size: 15px; line-height: 1.75; font-weight: 300; opacity: .75; }
+
+/* ── NAV DOTS ── */
+.nav { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 999; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); border: none; cursor: pointer; transition: all .3s; }
+.dot.a { background: #fff; transform: scale(1.5); }
+
+/* ── FADE ── */
+.fx { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.fx.v { opacity: 1; transform: none; }
+.fx.v.t1 { transition-delay: .1s; }
+.fx.v.t2 { transition-delay: .2s; }
+.fx.v.t3 { transition-delay: .3s; }
+.fx.v.t4 { transition-delay: .4s; }
+.fx.v.t5 { transition-delay: .5s; }
+
+/* ══════════════ SLIDE 1 — COVER ══════════════ */
+#s1 { background: #080810; }
+#s1 .blob1 { position:absolute; width:700px; height:700px; border-radius:50%; background:radial-gradient(circle, rgba(255,180,0,.18) 0%, transparent 70%); top:-200px; right:-200px; pointer-events:none; }
+#s1 .blob2 { position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle, rgba(120,80,255,.15) 0%, transparent 70%); bottom:-150px; left:-150px; pointer-events:none; }
+.grid-bg { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px); background-size:64px 64px; pointer-events:none; }
+
+.badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,180,0,.12); border:1px solid rgba(255,180,0,.3); border-radius:99px; padding:7px 16px 7px 10px; margin-bottom:28px; }
+.badge .av { width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FFB400,#FF5C2B);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:#000; }
+.badge span { font-size:13px;font-weight:600;color:#FFB400; }
+
+.cover-pills { display:flex;flex-wrap:wrap;gap:9px;margin-top:32px; }
+.cp { padding:7px 16px;border-radius:99px;font-size:12px;font-weight:600; }
+
+.scroll-arrow { position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.35;font-size:10px;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+/* ══════════════ SLIDE 2 — REVENUE ══════════════ */
+#s2 { background: #080810; }
+#s2::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(255,92,43,.12),transparent 70%); }
+
+.mega { font-family:'Syne',sans-serif;font-size:clamp(80px,18vw,160px);font-weight:800;letter-spacing:-6px;line-height:1;color:#FF5C2B; text-shadow: 0 0 80px rgba(255,92,43,.4); }
+
+.s2-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.06);border-radius:18px;overflow:hidden;margin-top:28px; }
+.s2-stat { background:#0F0F1C;padding:22px;text-align:center; }
+.s2-stat .n { font-family:'Syne',sans-serif;font-size:30px;font-weight:800;margin-bottom:6px; }
+.s2-stat .l { font-size:11px;opacity:.5;letter-spacing:.5px; }
+
+.s2-note { margin-top:14px;background:rgba(255,92,43,.08);border:1px solid rgba(255,92,43,.25);border-radius:14px;padding:16px 20px;display:flex;align-items:flex-start;gap:12px; }
+.s2-note span { font-size:20px;flex-shrink:0; }
+.s2-note p { font-size:13px;line-height:1.6;opacity:.8; }
+.s2-note strong { color:#FF5C2B; }
+
+/* ══════════════ SLIDE 3 — LEADERBOARD ══════════════ */
+#s3 { background: #080810; }
+#s3::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 100% 50%,rgba(0,220,170,.09),transparent 70%); }
+
+.lb { display:flex;flex-direction:column;gap:10px;margin-top:28px; }
+.lb-row { display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:14px;background:#0F0F1C;border:1px solid rgba(255,255,255,.06);transition:transform .2s; }
+.lb-row:hover { transform:translateX(5px); }
+.lb-row.me { background:linear-gradient(135deg,rgba(0,220,170,.14),rgba(0,220,170,.05));border-color:rgba(0,220,170,.35); }
+.lb-pos { font-family:'Syne',sans-serif;font-size:14px;font-weight:800;width:24px;text-align:center;opacity:.4;flex-shrink:0; }
+.lb-row.me .lb-pos { color:#00DCAA;opacity:1; }
+.lb-name { flex:1;font-size:14px;font-weight:500; }
+.lb-row.me .lb-name { font-weight:700;color:#00DCAA; }
+.lb-months { font-size:11px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.07);opacity:.7;flex-shrink:0; }
+.lb-track { width:100px;height:5px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;flex-shrink:0; }
+.lb-bar { height:100%;border-radius:99px;background:rgba(255,255,255,.15); }
+.lb-row.me .lb-bar { background:#00DCAA; }
+.lb-val { font-family:'Syne',sans-serif;font-size:17px;font-weight:700;min-width:110px;text-align:right;flex-shrink:0;opacity:.6; }
+.lb-row.me .lb-val { color:#00DCAA;opacity:1; }
+
+.lb-note { margin-top:16px;padding:15px 20px;background:rgba(0,220,170,.07);border:1px solid rgba(0,220,170,.2);border-radius:14px;font-size:13px;opacity:.8;line-height:1.6; }
+.lb-note strong { color:#00DCAA; }
+
+/* ══════════════ SLIDE 4 — DEAL QUALITY ══════════════ */
+#s4 { background: #080810; }
+#s4::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 0% 100%,rgba(140,90,255,.1),transparent 70%); }
+
+.dq-grid { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px; }
+.dq-card { background:#0F0F1C;border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:26px; }
+.dq-card.hl { background:linear-gradient(135deg,rgba(140,90,255,.14),rgba(140,90,255,.04));border-color:rgba(140,90,255,.3); }
+.dq-card .cl { font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.45;margin-bottom:12px; }
+.dq-card .bv { font-family:'Syne',sans-serif;font-size:48px;font-weight:800;line-height:1;margin-bottom:10px; }
+.dq-card p { font-size:13px;line-height:1.6;opacity:.65; }
+
+.pb-section { grid-column:1/-1;background:#0F0F1C;border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:26px; }
+.pb-title { font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.45;margin-bottom:20px; }
+.pb-list { display:flex;flex-direction:column;gap:9px; }
+.pb-row { display:flex;align-items:center;gap:12px; }
+.pb-label { width:90px;font-size:13px;flex-shrink:0;opacity:.6; }
+.pb-label.me { color:#8C5AFF;opacity:1;font-weight:700; }
+.pb-track { flex:1;height:32px;background:rgba(255,255,255,.06);border-radius:8px;overflow:hidden; }
+.pb-fill { height:100%;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:700;white-space:nowrap; }
+.pb-row.me .pb-fill { background:#8C5AFF;color:#fff; }
+.pb-row:not(.me) .pb-fill { background:rgba(140,90,255,.22);color:rgba(255,255,255,.55); }
+.pb-foot { font-size:12px;margin-top:14px;line-height:1.6;opacity:.65; }
+.pb-foot strong { color:#8C5AFF; }
+
+/* ══════════════ SLIDE 5 — CLIENTS ══════════════ */
+#s5 { background: #080810; }
+
+.cl-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px; }
+.cl-card { background:#0F0F1C;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px 12px;text-align:center;transition:all .25s; }
+.cl-card:hover { transform:translateY(-4px);border-color:rgba(255,180,0,.35); }
+.cl-card .cn { font-family:'Syne',sans-serif;font-size:12px;font-weight:700;line-height:1.3;margin-bottom:5px; }
+.cl-card .ci { font-size:9px;opacity:.4;letter-spacing:1px;text-transform:uppercase; }
+.cl-card .ca { font-size:11px;color:#00DCAA;font-weight:600;margin-top:5px; }
+.cl-card.hero { grid-column:span 2;text-align:left;display:flex;align-items:center;gap:14px;padding:20px;background:linear-gradient(135deg,rgba(255,180,0,.14),rgba(255,92,43,.08));border-color:rgba(255,180,0,.3); }
+.cl-card.hero .em { font-size:34px;flex-shrink:0; }
+.cl-card.hero .cn { font-size:14px;color:#FFB400;margin-bottom:4px; }
+.cl-card.hero .ca { color:#FFB400;font-size:11px; }
+.cl-card.more { background:rgba(56,189,248,.06);border-color:rgba(56,189,248,.18);display:flex;flex-direction:column;align-items:center;justify-content:center; }
+.cl-card.more .mn { font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#38BDF8; }
+.cl-card.more .ml { font-size:10px;opacity:.45;margin-top:3px;text-align:center; }
+
+.cl-footer { margin-top:12px;padding:16px 20px;background:#0F0F1C;border:1px solid rgba(255,255,255,.06);border-radius:14px;display:flex;align-items:center;justify-content:space-between; }
+.cl-footer .big { font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:#38BDF8; }
+.cl-footer .sub { font-size:11px;opacity:.45;margin-top:2px; }
+.cl-footer .vel { font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#38BDF8;text-align:right; }
+.cl-footer .vel-s { font-size:11px;opacity:.45;margin-top:2px; }
+
+/* ══════════════ SLIDE 6 — CHURN ══════════════ */
+#s6 { background: #080810; }
+#s6::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 100%,rgba(0,220,170,.08),transparent 70%); }
+
+.churn-hero { display:flex;align-items:center;gap:40px;margin-top:32px; }
+.churn-big { flex-shrink:0;text-align:center; }
+.churn-pct { font-family:'Syne',sans-serif;font-size:clamp(72px,14vw,120px);font-weight:800;letter-spacing:-4px;line-height:1;color:#00DCAA;text-shadow:0 0 60px rgba(0,220,170,.4); }
+.churn-sub { font-size:11px;opacity:.5;margin-top:6px;letter-spacing:.5px; }
+.churn-best-tag { display:inline-block;margin-top:8px;padding:4px 12px;border-radius:99px;background:rgba(0,220,170,.15);border:1px solid rgba(0,220,170,.3);font-size:11px;font-weight:700;color:#00DCAA;letter-spacing:.5px; }
+
+.churn-bars { flex:1;display:flex;flex-direction:column;gap:9px; }
+.ch-row { display:flex;align-items:center;gap:10px; }
+.ch-name { width:80px;font-size:12px;opacity:.55;flex-shrink:0; }
+.ch-name.me { color:#00DCAA;opacity:1;font-weight:700; }
+.ch-track { flex:1;height:26px;background:rgba(255,255,255,.06);border-radius:7px;overflow:hidden; }
+.ch-fill { height:100%;border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:700; }
+.ch-row.me .ch-fill { background:#00DCAA;color:#001a13; }
+.ch-row:not(.me) .ch-fill { background:rgba(255,255,255,.1);color:rgba(255,255,255,.5); }
+
+.churn-note2 { margin-top:20px;padding:15px 20px;background:rgba(0,220,170,.07);border:1px solid rgba(0,220,170,.2);border-radius:14px;font-size:13px;opacity:.8;line-height:1.6; }
+.churn-note2 strong { color:#00DCAA; }
+
+/* ══════════════ SLIDE 7 — HERO FINCORP ══════════════ */
+#s7 { background:#07060A; }
+#s7::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(255,180,0,.1),transparent 70%),radial-gradient(ellipse 40% 40% at 80% 10%,rgba(255,92,43,.08),transparent 70%); }
+
+.hf-top { text-align:center;margin-bottom:24px; }
+.hf-em { font-size:64px;display:block;margin-bottom:14px;animation:flt 3s ease-in-out infinite; }
+@keyframes flt { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.hf-title { font-family:'Syne',sans-serif;font-size:clamp(24px,4.5vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.1;color:#FFB400; }
+
+.hf-stats { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px; }
+.hf-st { background:rgba(255,180,0,.08);border:1px solid rgba(255,180,0,.2);border-radius:16px;padding:20px;text-align:center; }
+.hf-st .n { font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:#FFB400;line-height:1;margin-bottom:7px; }
+.hf-st .l { font-size:11px;opacity:.55;line-height:1.4; }
+
+.hf-momentum { background:linear-gradient(135deg,rgba(255,180,0,.12),rgba(255,92,43,.07));border:1px solid rgba(255,180,0,.25);border-radius:16px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px; }
+.hf-momentum .side .lbl { font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:.45;margin-bottom:6px; }
+.hf-momentum .side .val { font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1; }
+.hf-momentum .side .sub { font-size:11px;opacity:.5;margin-top:4px; }
+.hf-momentum .arr { font-size:30px;opacity:.3; }
+
+/* ── TESTIMONIAL — BOLD & VISIBLE ── */
+.testimony {
+  background: linear-gradient(135deg, #1A1200, #160D1A);
+  border: 2px solid #FFB400;
+  border-radius: 20px;
+  padding: 28px 28px 22px;
+  position: relative;
+}
+.testimony::before {
+  content: '"';
+  position: absolute; top: -14px; left: 20px;
+  font-size: 72px; font-family: Georgia, serif;
+  color: #FFB400; line-height: 1;
+}
+.testimony .qt {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+  padding-top: 10px;
+}
+.testimony .qt em { color: #FFB400; font-style: normal; }
+.testimony .qs { display:flex;align-items:center;gap:12px; }
+.testimony .qa {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, #FFB400, #FF5C2B);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.testimony .qn { font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#FFB400; }
+.testimony .qr { font-size:12px;opacity:.6;margin-top:3px; }
+.testimony .qt-badge {
+  margin-left: auto;
+  padding: 5px 14px; border-radius: 99px;
+  background: rgba(255,180,0,.15); border: 1px solid rgba(255,180,0,.3);
+  font-size: 11px; font-weight: 700; color: #FFB400;
+  letter-spacing: .5px;
+}
+
+/* ══════════════ SLIDE 8 — GROWTH ══════════════ */
+#s8 { background:#080810; }
+#s8::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(56,189,248,.07),transparent 70%); }
+
+.chart-card { background:#0F0F1C;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:26px;margin-bottom:14px; }
+.chart-label { font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.4;margin-bottom:20px; }
+.bar-chart { display:flex;align-items:flex-end;gap:5px;height:100px; }
+.bc-bar { flex:1;border-radius:4px 4px 0 0;background:rgba(56,189,248,.2);min-height:4px;position:relative;transition:background .2s;cursor:pointer; }
+.bc-bar.best { background:#38BDF8; }
+.bc-bar.hi { background:rgba(56,189,248,.5); }
+.bc-bar:hover { background:#38BDF8; }
+.bc-bar .tt { position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap;background:#1A1A2E;border:1px solid rgba(255,255,255,.1);padding:3px 8px;border-radius:5px;opacity:0;transition:opacity .15s;pointer-events:none;color:#fff; }
+.bc-bar:hover .tt { opacity:1; }
+.m-labels { display:flex;gap:5px;margin-top:6px; }
+.m-labels span { flex:1;text-align:center;font-size:9px;opacity:.35; }
+
+.g-cards { display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.gc { background:#0F0F1C;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px;text-align:center; }
+.gc .gn { font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1;margin-bottom:6px; }
+.gc .gl { font-size:11px;opacity:.5;line-height:1.4; }
+
+/* ══════════════ SLIDE 9 — 2026 ══════════════ */
+#s9 { background:#080810; }
+#s9::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 50%,rgba(140,90,255,.1),transparent 70%); }
+
+.vis-title { font-family:'Syne',sans-serif;font-size:clamp(36px,7vw,68px);font-weight:800;letter-spacing:-2px;line-height:1;margin-bottom:30px; }
+.vis-title em { font-style:italic;color:#8C5AFF; }
+
+.goals { display:flex;flex-direction:column;gap:12px; }
+.goal { background:#0F0F1C;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px 22px;display:flex;gap:14px;align-items:flex-start; }
+.goal .ico { font-size:24px;flex-shrink:0;margin-top:1px; }
+.goal h3 { font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#8C5AFF;margin-bottom:5px; }
+.goal p { font-size:13px;opacity:.6;line-height:1.55; }
+.pipe { display:flex;flex-wrap:wrap;gap:7px;margin-top:9px; }
+.pipe-pill { padding:4px 13px;border-radius:99px;background:rgba(140,90,255,.12);border:1px solid rgba(140,90,255,.25);font-size:12px;font-weight:600;color:#8C5AFF; }
+
+/* ══════════════ SLIDE 10 — FINAL ══════════════ */
+#s10 { background:linear-gradient(160deg,#080810 0%,#0A0018 60%,#0D0800 100%); }
+#s10::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 30% 50%,rgba(140,90,255,.12),transparent 60%),radial-gradient(ellipse 40% 40% at 80% 30%,rgba(255,180,0,.1),transparent 60%); }
+
+.fin { text-align:center; }
+.fin-t { font-family:'Syne',sans-serif;font-size:clamp(48px,11vw,100px);font-weight:800;letter-spacing:-3px;line-height:.92;margin-bottom:22px; }
+.fin-t span { display:block; }
+.fin-sub { font-size:15px;opacity:.6;max-width:500px;margin:0 auto 36px;line-height:1.75; }
+
+.fin-stats { display:flex;background:#0F0F1C;border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;max-width:660px;margin:0 auto; }
+.fst { flex:1;padding:22px 12px;text-align:center;border-right:1px solid rgba(255,255,255,.07); }
+.fst:last-child { border-right:none; }
+.fst .fn { font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1;margin-bottom:6px; }
+.fst .fl { font-size:10px;opacity:.45;letter-spacing:.5px;line-height:1.4; }
+
+.fin-sig { margin-top:28px;font-size:12px;opacity:.3;font-style:italic; }
+
+@media(max-width:640px){
+  .cl-grid{grid-template-columns:repeat(2,1fr)}
+  .hf-stats{grid-template-columns:1fr 1fr}
+  .hf-stats .hf-st:last-child{grid-column:1/-1}
+  .g-cards{grid-template-columns:1fr 1fr}
+  .churn-hero{flex-direction:column;gap:20px}
+  .dq-grid{grid-template-columns:1fr}
+  .lb-track,.lb-months{display:none}
+  .nav{display:none}
+  .hf-momentum{flex-direction:column;text-align:center}
+  .fin-stats{flex-wrap:wrap}
+  .fst{min-width:50%;border-right:none;border-bottom:1px solid rgba(255,255,255,.07)}
+  .s2-grid{grid-template-columns:1fr}
+}
+
+
+/* Dashboard scoped styles */
+
+:root {
+  --bg: #07070F;
+  --surface: #0E0E1A;
+  --surface2: #141424;
+  --border: rgba(255,255,255,.07);
+  --border2: rgba(255,255,255,.12);
+  --gold: #F5B800;
+  --orange: #FF5A1F;
+  --teal: #00D4A0;
+  --violet: #9060FF;
+  --sky: #29B6F6;
+  --rose: #F43F5E;
+  --text: #EEE8FF;
+  --muted: rgba(238,232,255,.45);
+  --mono: 'DM Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+.vd-host { height:100%; }
+.vd-host {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── LAYOUT ── */
+.vd .shell { display:flex; min-height:100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 240px; flex-shrink:0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction:column;
+  padding: 0;
+  position: sticky; top:0; height:100vh;
+  z-index: 100;
+}
+.sb-brand {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.sb-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 800; letter-spacing:-0.5px;
+  color: var(--gold);
+  display: flex; align-items:center; gap:8px;
+}
+.sb-logo .dot { width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold); }
+.sb-sub { font-size:11px; color:var(--muted); margin-top:4px; }
+
+.sb-profile {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items:center; gap:12px;
+}
+.sb-avatar {
+  width:40px;height:40px;border-radius:12px;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#000;
+  flex-shrink:0;
+}
+.sb-name { font-family:'Syne',sans-serif;font-size:14px;font-weight:700; }
+.sb-role { font-size:11px;color:var(--muted);margin-top:2px; }
+
+.sb-nav { padding:16px 12px; flex:1; display:flex;flex-direction:column;gap:3px; }
+.nav-item {
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;
+  font-size:13px;font-weight:500;color:var(--muted);
+  cursor:pointer;transition:all .2s;border:none;background:none;
+  width:100%;text-align:left;
+}
+.nav-item:hover { background:rgba(255,255,255,.05);color:var(--text); }
+.nav-item.active { background:rgba(245,184,0,.12);color:var(--gold);font-weight:600; }
+.nav-item .ni { font-size:16px;width:20px;text-align:center;flex-shrink:0; }
+
+.sb-footer {
+  padding:16px 20px;
+  border-top:1px solid var(--border);
+  font-size:11px;color:var(--muted);
+  line-height:1.5;
+}
+.sb-footer strong { color:var(--teal); }
+
+/* ── MAIN ── */
+.main { flex:1;overflow-x:hidden; }
+.page { display:none;padding:28px; }
+.page.active { display:block; }
+
+/* ── PAGE HEADER ── */
+.ph { margin-bottom:28px; }
+.ph-eyebrow { font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px; }
+.ph-title { font-family:'Syne',sans-serif;font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-1px;line-height:1; }
+.ph-sub { font-size:14px;color:var(--muted);margin-top:6px;line-height:1.5; }
+
+/* ── KPI STRIP ── */
+.kpi-strip { display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px; }
+.kpi {
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:20px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s;
+}
+.kpi:hover { transform:translateY(-2px); }
+.kpi::before { content:'';position:absolute;top:0;left:0;right:0;height:2px; }
+.kpi.gold::before { background:linear-gradient(90deg,var(--gold),var(--orange)); }
+.kpi.teal::before { background:linear-gradient(90deg,var(--teal),var(--sky)); }
+.kpi.violet::before { background:linear-gradient(90deg,var(--violet),#C084FC); }
+.kpi.rose::before { background:linear-gradient(90deg,var(--rose),var(--orange)); }
+.kpi .kpi-label { font-size:11px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px; }
+.kpi .kpi-val { font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1;margin-bottom:6px; }
+.kpi .kpi-change { font-size:12px;display:flex;align-items:center;gap:4px; }
+.kpi .kpi-change.up { color:var(--teal); }
+.kpi .kpi-change.neutral { color:var(--muted); }
+.kpi .kpi-icon { position:absolute;right:16px;top:16px;font-size:22px;opacity:.3; }
+
+/* ── GRID LAYOUTS ── */
+.grid-2 { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px; }
+.grid-3 { display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px; }
+.grid-2-1 { display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px; }
+.grid-1-2 { display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:16px; }
+.span2 { grid-column:1/-1; }
+
+/* ── CARD ── */
+.card {
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;
+}
+.card-title { font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between; }
+.card-title .badge { font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:600;padding:3px 10px;border-radius:99px;letter-spacing:.5px; }
+
+/* ── BAR CHART ── */
+.bar-chart { display:flex;align-items:flex-end;gap:5px;height:120px;margin-bottom:8px; }
+.bc { flex:1;border-radius:4px 4px 0 0;min-height:4px;position:relative;cursor:pointer;transition:filter .2s; }
+.bc:hover { filter:brightness(1.25); }
+.bc .bct { position:absolute;bottom:calc(100%+5px);left:50%;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--border2);padding:4px 8px;border-radius:6px;font-size:10px;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none;z-index:10;font-family:var(--mono); }
+.bc:hover .bct { opacity:1; }
+.bc-labels { display:flex;gap:5px; }
+.bc-labels span { flex:1;text-align:center;font-size:9px;color:var(--muted); }
+
+/* ── HORIZONTAL BAR ── */
+.hbar-list { display:flex;flex-direction:column;gap:10px; }
+.hbar-row { display:flex;align-items:center;gap:10px; }
+.hbar-label { font-size:12px;width:80px;flex-shrink:0; }
+.hbar-label.hl { color:var(--gold);font-weight:600; }
+.hbar-track { flex:1;height:28px;background:rgba(255,255,255,.05);border-radius:7px;overflow:hidden; }
+.hbar-fill { height:100%;border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:600;white-space:nowrap;transition:width 1s cubic-bezier(.16,1,.3,1); }
+.hbar-val { font-family:var(--mono);font-size:12px;font-weight:500;min-width:80px;text-align:right;flex-shrink:0; }
+
+/* ── DONUT ── */
+.donut-wrap { display:flex;align-items:center;gap:20px; }
+.donut-svg { flex-shrink:0; }
+.donut-legend { flex:1;display:flex;flex-direction:column;gap:10px; }
+.dl-item { display:flex;align-items:center;gap:8px; }
+.dl-dot { width:10px;height:10px;border-radius:50%;flex-shrink:0; }
+.dl-name { font-size:12px;flex:1; }
+.dl-val { font-family:var(--mono);font-size:12px;font-weight:500; }
+
+/* ── TABLE ── */
+.tbl { width:100%;border-collapse:collapse; }
+.tbl th { font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:0 0 12px;text-align:left;font-weight:600;border-bottom:1px solid var(--border); }
+.tbl td { padding:11px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04); }
+.tbl tr:last-child td { border-bottom:none; }
+.tbl .mono { font-family:var(--mono);font-size:12px; }
+.tbl .pill-tag { display:inline-flex;padding:3px 10px;border-radius:99px;font-size:10px;font-weight:600; }
+.rank-badge { display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-family:'Syne',sans-serif;font-size:12px;font-weight:800; }
+
+/* ── TIMELINE ── */
+.timeline { display:flex;flex-direction:column;gap:0; }
+.tl-item { display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.04);position:relative; }
+.tl-item:last-child { border-bottom:none; }
+.tl-dot { width:32px;height:32px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px; }
+.tl-content .tl-title { font-size:13px;font-weight:600;margin-bottom:3px; }
+.tl-content .tl-sub { font-size:12px;color:var(--muted);line-height:1.5; }
+.tl-content .tl-meta { font-family:var(--mono);font-size:11px;margin-top:6px; }
+
+/* ── METRIC BOX ── */
+.metric-box { text-align:center;padding:20px 10px; }
+.metric-box .mv { font-family:'Syne',sans-serif;font-size:42px;font-weight:800;line-height:1;margin-bottom:6px; }
+.metric-box .ml { font-size:12px;color:var(--muted);line-height:1.4; }
+
+/* ── PROGRESS ── */
+.prog-list { display:flex;flex-direction:column;gap:14px; }
+.prog-item .prog-head { display:flex;justify-content:space-between;margin-bottom:6px; }
+.prog-item .prog-name { font-size:13px;font-weight:500; }
+.prog-item .prog-val { font-family:var(--mono);font-size:12px;color:var(--muted); }
+.prog-track { height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden; }
+.prog-fill { height:100%;border-radius:99px;transition:width 1.2s cubic-bezier(.16,1,.3,1); }
+
+/* ── TESTIMONIAL ── */
+.testimony-card {
+  background:linear-gradient(135deg,rgba(245,184,0,.1),rgba(255,90,31,.06));
+  border:2px solid var(--gold);border-radius:16px;padding:24px;
+}
+.tc-quote { font-size:18px;font-weight:600;line-height:1.55;color:#fff;margin-bottom:16px;font-style:italic; }
+.tc-quote em { color:var(--gold);font-style:normal; }
+.tc-source { display:flex;align-items:center;gap:12px; }
+.tc-av { width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));display:flex;align-items:center;justify-content:center;font-size:16px; }
+.tc-name { font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--gold); }
+.tc-role { font-size:11px;color:var(--muted);margin-top:2px; }
+
+/* ── PIPELINE ── */
+.pipeline { display:flex;flex-direction:column;gap:10px; }
+.pl-item { display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;transition:border-color .2s; }
+.pl-item:hover { border-color:rgba(140,96,255,.35); }
+.pl-dot { width:10px;height:10px;border-radius:50%;flex-shrink:0; }
+.pl-name { font-size:13px;font-weight:600;flex:1; }
+.pl-stage { font-size:11px;padding:3px 10px;border-radius:99px; }
+.pl-size { font-family:var(--mono);font-size:12px;color:var(--muted); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+.page.active .card, .page.active .kpi { animation:fadeUp .4s ease both; }
+.page.active .kpi:nth-child(1){animation-delay:.05s}
+.page.active .kpi:nth-child(2){animation-delay:.1s}
+.page.active .kpi:nth-child(3){animation-delay:.15s}
+.page.active .kpi:nth-child(4){animation-delay:.2s}
+
+/* ── SCROLLBAR ── */
+.vd ::-webkit-scrollbar { width:5px; }
+.vd ::-webkit-scrollbar-track { background:transparent; }
+.vd ::-webkit-scrollbar-thumb { background:rgba(255,255,255,.1);border-radius:99px; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{display:none}
+  .kpi-strip{grid-template-columns:1fr 1fr}
+  .grid-2,.grid-2-1,.grid-1-2{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+}
+
+
+/* Stock styles */
+.vs .ticker-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:#0E0E1A;border:1px solid rgba(255,255,255,.08);border-radius:18px;margin-bottom:16px;max-width:900px;margin-left:auto;margin-right:auto;}
+.vs .ticker-bar + *{max-width:900px;margin-left:auto;margin-right:auto;}
+.vs .stock-inner{max-width:900px;margin:0 auto;}
+.vs .sk{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:1px;}
+.vs .sn{font-size:12px;color:rgba(238,232,255,.4);margin-top:3px;}
+.vs .sbadge{font-size:11px;padding:4px 12px;border-radius:99px;background:rgba(0,212,160,.15);border:1px solid rgba(0,212,160,.3);color:#00D4A0;font-weight:600;}
+.vs .sp{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;text-align:right;}
+.vs .sc{font-size:13px;color:#00D4A0;margin-top:3px;text-align:right;}
+.vs .skpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;max-width:900px;margin-left:auto;margin-right:auto;}
+.vs .kc{background:#0E0E1A;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px;}
+.vs .kl{font-size:10px;color:rgba(238,232,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.vs .kv{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;}
+.vs .ks{font-size:11px;color:rgba(238,232,255,.4);margin-top:4px;}
+.vs .roi{background:linear-gradient(135deg,rgba(0,212,160,.08),rgba(0,212,160,.03));border:2px solid rgba(0,212,160,.3);border-radius:16px;padding:20px 24px;margin-bottom:16px;max-width:900px;margin-left:auto;margin-right:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.vs .rl{font-size:10px;color:rgba(238,232,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.vs .rv{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#00D4A0;}
+.vs .rs{font-size:12px;color:rgba(238,232,255,.4);margin-top:4px;}
+.vs .rt{font-size:13px;color:rgba(238,232,255,.55);max-width:320px;line-height:1.65;}
+.vs .s2{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px;max-width:900px;margin-left:auto;margin-right:auto;}
+.vs .sp2{background:#0E0E1A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 22px;}
+.vs .spt{font-size:10px;color:rgba(238,232,255,.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-weight:600;}
+.vs .chwrap{position:relative;height:160px;}
+.vs .flist{display:flex;flex-direction:column;}
+.vs .fr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.vs .fr:last-child{border-bottom:none;}
+.vs .fk{font-size:12px;color:rgba(238,232,255,.5);}
+.vs .fv{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;}
+.vs .fv.g{color:#00D4A0;} .vs .fv.a{color:#F5B800;}
+.vs .agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.vs .ac{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px;text-align:center;}
+.vs .ar{font-size:12px;font-weight:600;margin-bottom:3px;}
+.vs .as{font-size:10px;color:rgba(238,232,255,.4);}
+.vs .hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;}
+.vs .hc{padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;}
+.vs .hl{font-size:10px;color:rgba(238,232,255,.4);margin-bottom:5px;}
+.vs .hn{font-size:13px;font-weight:600;color:#EEE8FF;margin-bottom:4px;}
+.vs .hv{font-size:11px;color:#00D4A0;}
+.vs .qblk{border-left:2px solid rgba(245,184,0,.5);padding:14px 18px;margin-bottom:14px;background:rgba(245,184,0,.04);border-radius:0 12px 12px 0;max-width:900px;margin-left:auto;margin-right:auto;}
+.vs .qt{font-size:15px;font-style:italic;line-height:1.6;color:#EEE8FF;margin-bottom:8px;}
+.vs .qts{font-size:12px;color:rgba(238,232,255,.4);}
+.vs .disc{font-size:11px;color:rgba(238,232,255,.25);text-align:center;padding:14px 0;max-width:900px;margin:0 auto;}
+.vs .spanel{background:#0E0E1A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 22px;margin-bottom:14px;max-width:900px;margin-left:auto;margin-right:auto;}
+@media(max-width:640px){
+  .vs .skpi{grid-template-columns:1fr 1fr}
+  .vs .s2{grid-template-columns:1fr}
+  .vs .hgrid{grid-template-columns:1fr 1fr}
+  .vs .agrid{grid-template-columns:1fr 1fr}
+  .vs .roi{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOP BAR ══ -->
+<div class="topbar">
+  <div class="tb-brand"><div class="tb-dot"></div><div class="tb-name">Shashwat · 2025</div></div>
+  <button class="tb-btn t1 on" onclick="switchView('wrapped',this)"><span class="tb-dot2"></span>🎬 Wrapped</button>
+  <button class="tb-btn t2" onclick="switchView('dashboard',this)"><span class="tb-dot2"></span>📊 Dashboard</button>
+  <button class="tb-btn t3" onclick="switchView('stock',this)"><span class="tb-dot2"></span>📈 Stock Report</button>
+</div>
+
+<!-- ══ VIEW 1: WRAPPED ══ -->
+<div class="view on" id="view-wrapped">
+  <div class="vw-scroll" id="vw-scroll">
+    <div class="vw">
+
+
+<!-- NAV DOTS -->
+<div class="nav">
+  <button class="dot a" onclick="go(0)"></button>
+  <button class="dot" onclick="go(1)"></button>
+  <button class="dot" onclick="go(2)"></button>
+  <button class="dot" onclick="go(3)"></button>
+  <button class="dot" onclick="go(4)"></button>
+  <button class="dot" onclick="go(5)"></button>
+  <button class="dot" onclick="go(6)"></button>
+  <button class="dot" onclick="go(7)"></button>
+  <button class="dot" onclick="go(8)"></button>
+  <button class="dot" onclick="go(9)"></button>
+</div>
+
+<!-- ══ S1 COVER ══ -->
+<section id="s1">
+  <div class="blob1"></div><div class="blob2"></div>
+  <div class="grid-bg"></div>
+  <div class="w">
+    <div class="badge fx"><div class="av">S</div><span>Shashwat Ahuja · Unolo Sales</span></div>
+    <h1 class="d1 fx t1">A year of<br><span style="color:#FFB400">building</span><br>from scratch.</h1>
+    <p class="body fx t2" style="max-width:460px;margin-top:20px">19 months. Zero inherited clients. Zero legacy pipeline.<br>Here's what happened anyway.</p>
+    <div class="cover-pills fx t3">
+      <span class="cp" style="background:rgba(255,180,0,.14);border:1px solid rgba(255,180,0,.35);color:#FFB400">₹1.62Cr collected</span>
+      <span class="cp" style="background:rgba(0,220,170,.1);border:1px solid rgba(0,220,170,.3);color:#00DCAA">Lowest churn 5.7%</span>
+      <span class="cp" style="background:rgba(140,90,255,.1);border:1px solid rgba(140,90,255,.3);color:#8C5AFF">#1 Revenue / Tenure</span>
+      <span class="cp" style="background:rgba(255,92,43,.1);border:1px solid rgba(255,92,43,.3);color:#FF5C2B">Unolo's largest client ever</span>
+    </div>
+  </div>
+  <div class="scroll-arrow">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    scroll
+  </div>
+</section>
+
+<!-- ══ S2 REVENUE ══ -->
+<section id="s2">
+  <div class="w">
+    <div class="tag fx" style="background:rgba(255,92,43,.12);color:#FF5C2B">Total Revenue · Jan–Dec 2025</div>
+    <div class="mega fx t1">₹1.62 Cr</div>
+    <p class="body fx t2" style="max-width:520px;margin-top:12px">393 payments across 104 clients — every rupee sourced, negotiated, and closed from a book that didn't exist before May 2024.</p>
+    <div class="s2-grid fx t3">
+      <div class="s2-stat"><div class="n" style="color:#FF5C2B">393</div><div class="l">Payments Received</div></div>
+      <div class="s2-stat"><div class="n" style="color:#38BDF8">₹13.5L</div><div class="l">Avg Monthly Collection</div></div>
+      <div class="s2-stat"><div class="n" style="color:#00DCAA">+34.6%</div><div class="l">H2 vs H1 Growth</div></div>
+    </div>
+    <div class="s2-note fx t4">
+      <span>⚡</span>
+      <p>With only <strong>19 months of tenure</strong>, I generated more revenue per month than peers with 35, 47 and 63 months — and led the entire team in average deal size at <strong>₹41,128</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S3 LEADERBOARD ══ -->
+<section id="s3">
+  <div class="w">
+    <div class="tag fx" style="background:rgba(0,220,170,.1);color:#00DCAA">Experience-Normalised · 2025</div>
+    <h2 class="d2 fx t1">Highest revenue<br>per month of tenure.<br><span style="color:#00DCAA">Ranked #1.</span></h2>
+    <div class="lb fx t2">
+      <div class="lb-row me">
+        <div class="lb-pos">1</div>
+        <div class="lb-name">Shashwat ✦</div>
+        <div class="lb-months">19 months</div>
+        <div class="lb-track"><div class="lb-bar" style="width:100%"></div></div>
+        <div class="lb-val">₹8.51L / mo</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-pos">2</div>
+        <div class="lb-name">Puneet</div>
+        <div class="lb-months">35 months</div>
+        <div class="lb-track"><div class="lb-bar" style="width:98%"></div></div>
+        <div class="lb-val">₹8.36L / mo</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-pos">3</div>
+        <div class="lb-name">Sahil</div>
+        <div class="lb-months">63 months</div>
+        <div class="lb-track"><div class="lb-bar" style="width:74%"></div></div>
+        <div class="lb-val">₹6.26L / mo</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-pos">4</div>
+        <div class="lb-name">Sameer</div>
+        <div class="lb-months">47 months</div>
+        <div class="lb-track"><div class="lb-bar" style="width:47%"></div></div>
+        <div class="lb-val">₹3.99L / mo</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-pos">5</div>
+        <div class="lb-name">Ananya</div>
+        <div class="lb-months">23 months</div>
+        <div class="lb-track"><div class="lb-bar" style="width:27%"></div></div>
+        <div class="lb-val">₹2.31L / mo</div>
+      </div>
+    </div>
+    <div class="lb-note fx t3">💡 Puneet is the closest at ₹8.36L — but has had <strong>nearly 2× more time</strong> to build his book. I'm #1 with the shortest runway.</div>
+  </div>
+</section>
+
+<!-- ══ S4 DEAL QUALITY ══ -->
+<section id="s4">
+  <div class="w">
+    <div class="tag fx" style="background:rgba(140,90,255,.12);color:#8C5AFF">Deal Quality & Pricing Power · 2025</div>
+    <h2 class="d2 fx t1">Not just more deals.<br><span style="color:#8C5AFF">Better deals.</span></h2>
+    <div class="dq-grid fx t2">
+      <div class="dq-card hl">
+        <div class="cl">Avg Deal Size · 2025</div>
+        <div class="bv" style="color:#8C5AFF">₹41.1K</div>
+        <p>Highest average transaction value on the team — 47% above Puneet (₹27.8K) and 72% above Sahil (₹23.9K).</p>
+      </div>
+      <div class="dq-card">
+        <div class="cl">Median Deal Size · 2025</div>
+        <div class="bv" style="color:#38BDF8">₹13.5K</div>
+        <p>Also leads in median — consistent quality across both enterprise and SMB, not just outlier effects.</p>
+      </div>
+      <div class="pb-section">
+        <div class="pb-title">Average Deal Size Comparison — All Reps (₹)</div>
+        <div class="pb-list">
+          <div class="pb-row me"><div class="pb-label me">Shashwat ✦</div><div class="pb-track"><div class="pb-fill" style="width:100%">₹41,128</div></div></div>
+          <div class="pb-row"><div class="pb-label">Puneet</div><div class="pb-track"><div class="pb-fill" style="width:67.6%">₹27,830</div></div></div>
+          <div class="pb-row"><div class="pb-label">Ananya</div><div class="pb-track"><div class="pb-fill" style="width:62.7%">₹25,787</div></div></div>
+          <div class="pb-row"><div class="pb-label">Sameer</div><div class="pb-track"><div class="pb-fill" style="width:59.2%">₹24,360</div></div></div>
+          <div class="pb-row"><div class="pb-label">Sahil</div><div class="pb-track"><div class="pb-fill" style="width:58.1%">₹23,881</div></div></div>
+        </div>
+        <p class="pb-foot">📌 Hero Fincorp locked at <strong>₹200/user/month</strong> — strong enterprise pricing held firm through intense negotiation, protecting the deal's long-term value.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S5 CLIENTS ══ -->
+<section id="s5">
+  <div class="w">
+    <div class="tag fx" style="background:rgba(255,180,0,.1);color:#FFB400">Client Portfolio · May 2024 – Dec 2025</div>
+    <h2 class="d2 fx t1">104 clients.<br>All brand new.</h2>
+    <div class="cl-grid fx t2">
+      <!-- Hero Fincorp -->
+      <div class="cl-card hero">
+        <div class="em">👑</div>
+        <div>
+          <div class="cn">Hero Fincorp Limited</div>
+          <div class="ci">Unolo's Largest Enterprise Client · Ever</div>
+          <div class="ca">~13K users · ₹23L MRR · ₹200/user</div>
+        </div>
+      </div>
+      <!-- ACFL / SIS -->
+      <div class="cl-card hero" style="background:linear-gradient(135deg,rgba(56,189,248,.13),rgba(140,90,255,.07));border-color:rgba(56,189,248,.3);">
+        <div class="em">🏢</div>
+        <div>
+          <div class="cn" style="color:#38BDF8">ACFL (SIS Company)</div>
+          <div class="ci">Security & Facility Services</div>
+          <div class="ca" style="color:#38BDF8">₹7L+ ARR · Major enterprise win</div>
+        </div>
+      </div>
+      <div class="cl-card"><div class="cn">Rapido (Roppen)</div><div class="ci">Mobility</div><div class="ca">₹9.6L collected</div></div>
+      <div class="cl-card"><div class="cn">Mufin Green Finance</div><div class="ci">EV Finance · NBFC</div><div class="ca">₹11.2L collected</div></div>
+      <div class="cl-card"><div class="cn">Kirloskar</div><div class="ci">Industrial Conglomerate</div><div class="ca">Logo win</div></div>
+      <div class="cl-card"><div class="cn">Adi Chitragupta Finance</div><div class="ci">Finance</div><div class="ca">₹6.9L collected</div></div>
+      <div class="cl-card"><div class="cn">Annapurna Finance</div><div class="ci">Microfinance</div><div class="ca">Enterprise</div></div>
+      <div class="cl-card more"><div class="mn">+97</div><div class="ml">more active clients</div></div>
+    </div>
+    <div class="cl-footer fx t3">
+      <div><div class="big">104</div><div class="sub">Total clients · 100% from scratch</div></div>
+      <div><div class="vel">6.0 / month</div><div class="vel-s">new client acquisition velocity</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S6 CHURN ══ -->
+<section id="s6">
+  <div class="w">
+    <div class="tag fx" style="background:rgba(0,220,170,.1);color:#00DCAA">Retention Quality · 2025</div>
+    <h2 class="d2 fx t1">Lowest churn<br>on the team.</h2>
+    <div class="churn-hero fx t2">
+      <div class="churn-big">
+        <div class="churn-pct">5.7%</div>
+        <div class="churn-sub">Revenue Churn Rate</div>
+        <div class="churn-best-tag">TEAM BEST</div>
+      </div>
+      <div class="churn-bars">
+        <div class="ch-row me"><div class="ch-name me">Shashwat ✦</div><div class="ch-track"><div class="ch-fill" style="width:37%">5.7%</div></div></div>
+        <div class="ch-row"><div class="ch-name">Puneet</div><div class="ch-track"><div class="ch-fill" style="width:57%">8.9%</div></div></div>
+        <div class="ch-row"><div class="ch-name">Sameer</div><div class="ch-track"><div class="ch-fill" style="width:70%">10.8%</div></div></div>
+        <div class="ch-row"><div class="ch-name">Ananya</div><div class="ch-track"><div class="ch-fill" style="width:96%">14.9%</div></div></div>
+        <div class="ch-row"><div class="ch-name">Sahil</div><div class="ch-track"><div class="ch-fill" style="width:100%">15.5%</div></div></div>
+      </div>
+    </div>
+    <div class="churn-note2 fx t3">💡 Despite having the <strong>newest book with the least time to build trust</strong>, I achieved the best retention rate on the team — proving that relationship quality > tenure length.</div>
+  </div>
+</section>
+
+<!-- ══ S7 HERO FINCORP ══ -->
+<section id="s7">
+  <div class="w">
+    <div class="hf-top">
+      <span class="hf-em fx">🏆</span>
+      <h2 class="hf-title fx t1">Unolo's Largest Enterprise Account. Ever.</h2>
+    </div>
+    <div class="hf-stats fx t2">
+      <div class="hf-st"><div class="n">~13,000</div><div class="l">Field Users<br>on Platform</div></div>
+      <div class="hf-st"><div class="n">₹23L</div><div class="l">Monthly Recurring<br>Revenue (MRR)</div></div>
+      <div class="hf-st"><div class="n">₹2.76Cr</div><div class="l">Annual Recurring<br>Revenue (ARR)</div></div>
+    </div>
+    <div class="hf-momentum fx t3">
+      <div class="side">
+        <div class="lbl">2025 Collections from HFC</div>
+        <div class="val" style="color:#FFB400">₹50.6L</div>
+        <div class="sub">Across 4 growing verticals</div>
+      </div>
+      <div class="arr">→</div>
+      <div class="side" style="text-align:right">
+        <div class="lbl">Jan–Feb 2026 (already)</div>
+        <div class="val" style="color:#FF5C2B">₹42.7L</div>
+        <div class="sub">Account is still accelerating</div>
+      </div>
+    </div>
+    <!-- TESTIMONIAL — BOLD AND IMPOSSIBLE TO MISS -->
+    <div class="testimony fx t4">
+      <p class="qt">"You are really good at such trainings, <em>Shashwat</em> 👍"</p>
+      <div class="qs">
+        <div class="qa">🏢</div>
+        <div>
+          <div class="qn">Stuti Priya</div>
+          <div class="qr">Hero Fincorp Limited · Received during onboarding & demo</div>
+        </div>
+        <div class="qt-badge">Client Testimonial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S8 GROWTH ══ -->
+<section id="s8">
+  <div class="w">
+    <div class="tag fx" style="background:rgba(56,189,248,.1);color:#38BDF8">Monthly Collections · 2025</div>
+    <h2 class="d2 fx t1">Accelerating every<br>single quarter.</h2>
+    <div class="chart-card fx t2">
+      <div class="chart-label">Monthly Revenue (₹) — hover bars for details</div>
+      <div class="bar-chart">
+        <div class="bc-bar" style="height:31%"><div class="tt">Jan ₹6.9L</div></div>
+        <div class="bc-bar hi" style="height:82%"><div class="tt">Feb ₹18.2L</div></div>
+        <div class="bc-bar" style="height:27%"><div class="tt">Mar ₹6.1L</div></div>
+        <div class="bc-bar" style="height:52%"><div class="tt">Apr ₹11.6L</div></div>
+        <div class="bc-bar hi" style="height:71%"><div class="tt">May ₹15.9L</div></div>
+        <div class="bc-bar" style="height:46%"><div class="tt">Jun ₹10.2L</div></div>
+        <div class="bc-bar" style="height:49%"><div class="tt">Jul ₹10.9L</div></div>
+        <div class="bc-bar hi" style="height:71%"><div class="tt">Aug ₹16.0L</div></div>
+        <div class="bc-bar" style="height:46%"><div class="tt">Sep ₹10.2L</div></div>
+        <div class="bc-bar" style="height:65%"><div class="tt">Oct ₹14.6L</div></div>
+        <div class="bc-bar hi" style="height:84%"><div class="tt">Nov ₹18.7L</div></div>
+        <div class="bc-bar best" style="height:100%"><div class="tt">Dec ₹22.4L 🔥 Best month!</div></div>
+      </div>
+      <div class="m-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+    </div>
+    <div class="g-cards fx t3">
+      <div class="gc"><div class="gn" style="color:#38BDF8">+34.6%</div><div class="gl">H1 → H2 Growth<br>₹68.9L to ₹92.7L</div></div>
+      <div class="gc"><div class="gn" style="color:#FF5C2B">+78%</div><div class="gl">Q1 → Q4 Growth<br>₹31.2L to ₹55.7L</div></div>
+      <div class="gc"><div class="gn" style="color:#FFB400">₹22.4L</div><div class="gl">Best Single Month<br>December 2025 🔥</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S9 VISION ══ -->
+<section id="s9">
+  <div class="w">
+    <div class="tag fx" style="background:rgba(140,90,255,.12);color:#8C5AFF">Vision & Pipeline · 2026</div>
+    <h2 class="vis-title fx t1">2026:<br><em>New streams.<br>Bigger bets.</em></h2>
+    <div class="goals fx t2">
+      <div class="goal">
+        <div class="ico">🔗</div>
+        <div>
+          <h3>Affiliate Revenue Stream</h3>
+          <p>Building a structured affiliate programme to drive inbound revenue through partner networks — a new non-direct growth channel for Unolo.</p>
+        </div>
+      </div>
+      <div class="goal">
+        <div class="ico">📤</div>
+        <div>
+          <h3>Systematic Outbound Strategy</h3>
+          <p>Targeting high-ACV enterprise in BFSI, logistics, and healthcare with a repeatable outbound motion.</p>
+        </div>
+      </div>
+      <div class="goal">
+        <div class="ico">🎯</div>
+        <div>
+          <h3>Active Enterprise Pipeline</h3>
+          <p>Already in conversations with high-value targets:</p>
+          <div class="pipe">
+            <span class="pipe-pill">Hero Home Finance</span>
+            <span class="pipe-pill">Amazon India</span>
+            <span class="pipe-pill">Shree Ram Finance</span>
+            <span class="pipe-pill">+ more in progress</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S10 FINAL ══ -->
+<section id="s10">
+  <div class="w">
+    <div class="fin">
+      <h2 class="fin-t fx">
+        <span>Zero to</span>
+        <span style="color:#8C5AFF">₹1.62Cr.</span>
+        <span style="color:#FFB400">From scratch.</span>
+      </h2>
+      <p class="fin-sub fx t1">19 months. 104 new clients. Unolo's largest account ever. Lowest churn on the team. #1 revenue per month of tenure. And an account that's still growing in 2026.</p>
+      <div class="fin-stats fx t2">
+        <div class="fst"><div class="fn" style="color:#FF5C2B">₹1.62Cr</div><div class="fl">2025 Collections</div></div>
+        <div class="fst"><div class="fn" style="color:#00DCAA">5.7%</div><div class="fl">Revenue Churn<br>Team Best</div></div>
+        <div class="fst"><div class="fn" style="color:#8C5AFF">#1</div><div class="fl">Revenue / Tenure<br>Normalised</div></div>
+        <div class="fst"><div class="fn" style="color:#FFB400">₹23L</div><div class="fl">MRR · Largest<br>Client Ever</div></div>
+      </div>
+      <p class="fin-sig fx t3">Shashwat Ahuja · Sales · Unolo · 2025 Annual Review</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Fade-in
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('v'); }), {threshold:.1});
+  document.querySelectorAll('.fx').forEach(el => io.observe(el));
+
+  // Active dot
+  const secs = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.dot');
+  const so = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ const i=Array.from(secs).indexOf(e.target); dots.forEach((d,j)=>d.classList.toggle('a',i===j)); } }), {threshold:.5});
+  secs.forEach(s => so.observe(s));
+
+  function go(i){ secs[i].scrollIntoView({behavior:'smooth'}); }
+</script>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ VIEW 2: DASHBOARD ══ -->
+<div class="view" id="view-dashboard">
+  <div class="vd">
+    <div class="vd-host">
+      <div class="shell">
+
+<div class="shell">
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo"><div class="dot"></div>Unolo CRM</div>
+    <div class="sb-sub">Sales Performance · 2025</div>
+  </div>
+  <div class="sb-profile">
+    <div class="sb-avatar">S</div>
+    <div>
+      <div class="sb-name">Shashwat Ahuja</div>
+      <div class="sb-role">Sales · Active since May 2024</div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <button class="nav-item active" onclick="showPage(event,'overview')"><span class="ni">📊</span>Overview</button>
+    <button class="nav-item" onclick="showPage(event,'revenue')"><span class="ni">💰</span>Revenue</button>
+    <button class="nav-item" onclick="showPage(event,'clients')"><span class="ni">🏢</span>Clients</button>
+    <button class="nav-item" onclick="showPage(event,'churn')"><span class="ni">🔄</span>Churn & Retention</button>
+    <button class="nav-item" onclick="showPage(event,'deals')"><span class="ni">🤝</span>Deal Quality</button>
+    <button class="nav-item" onclick="showPage(event,'team')"><span class="ni">👥</span>Team Comparison</button>
+    <button class="nav-item" onclick="showPage(event,'pipeline')"><span class="ni">🎯</span>2026 Pipeline</button>
+  </nav>
+  <div class="sb-footer">
+    Data: Jan–Dec 2025<br>
+    Updated: <strong>March 2026</strong><br>
+    Source: Zoho Books + CRM
+  </div>
+</aside>
+
+<!-- ══ MAIN CONTENT ══ -->
+<main class="main">
+
+<!-- ══════ PAGE: OVERVIEW ══════ -->
+<div class="page active" id="dp-overview">
+  <div class="ph">
+    <div class="ph-eyebrow">Annual Review · 2025</div>
+    <div class="ph-title">Performance Overview</div>
+    <div class="ph-sub">19 months in. Built from a blank book. Here's the full picture.</div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi gold">
+      <div class="kpi-icon">💰</div>
+      <div class="kpi-label">Total Revenue 2025</div>
+      <div class="kpi-val" style="color:var(--gold)">₹1.62 Cr</div>
+      <div class="kpi-change up">↑ +34.6% H2 vs H1</div>
+    </div>
+    <div class="kpi teal">
+      <div class="kpi-icon">🏢</div>
+      <div class="kpi-label">Active Clients</div>
+      <div class="kpi-val" style="color:var(--teal)">104</div>
+      <div class="kpi-change up">↑ All acquired from scratch</div>
+    </div>
+    <div class="kpi violet">
+      <div class="kpi-icon">🔄</div>
+      <div class="kpi-label">Revenue Churn Rate</div>
+      <div class="kpi-val" style="color:var(--violet)">5.7%</div>
+      <div class="kpi-change up">↑ Team best (Sahil: 15.5%)</div>
+    </div>
+    <div class="kpi rose">
+      <div class="kpi-icon">👑</div>
+      <div class="kpi-label">Largest Client MRR</div>
+      <div class="kpi-val" style="color:var(--rose)">₹23L</div>
+      <div class="kpi-change neutral">Hero Fincorp · ~13K users</div>
+    </div>
+  </div>
+
+  <div class="grid-2-1">
+    <!-- Monthly Revenue -->
+    <div class="card">
+      <div class="card-title">Monthly Revenue 2025 <span class="badge" style="background:rgba(245,184,0,.12);color:var(--gold)">₹1.62Cr Total</span></div>
+      <div class="bar-chart">
+        <div class="bc" style="height:31%;background:rgba(245,184,0,.3)"><div class="bct">Jan · ₹6.9L</div></div>
+        <div class="bc" style="height:82%;background:rgba(245,184,0,.5)"><div class="bct">Feb · ₹18.2L</div></div>
+        <div class="bc" style="height:27%;background:rgba(245,184,0,.3)"><div class="bct">Mar · ₹6.1L</div></div>
+        <div class="bc" style="height:52%;background:rgba(245,184,0,.4)"><div class="bct">Apr · ₹11.6L</div></div>
+        <div class="bc" style="height:71%;background:rgba(245,184,0,.5)"><div class="bct">May · ₹15.9L</div></div>
+        <div class="bc" style="height:46%;background:rgba(245,184,0,.35)"><div class="bct">Jun · ₹10.2L</div></div>
+        <div class="bc" style="height:49%;background:rgba(245,184,0,.35)"><div class="bct">Jul · ₹10.9L</div></div>
+        <div class="bc" style="height:71%;background:rgba(245,184,0,.5)"><div class="bct">Aug · ₹16.0L</div></div>
+        <div class="bc" style="height:46%;background:rgba(245,184,0,.35)"><div class="bct">Sep · ₹10.2L</div></div>
+        <div class="bc" style="height:65%;background:rgba(245,184,0,.45)"><div class="bct">Oct · ₹14.6L</div></div>
+        <div class="bc" style="height:84%;background:rgba(245,184,0,.55)"><div class="bct">Nov · ₹18.7L</div></div>
+        <div class="bc" style="height:100%;background:var(--gold);box-shadow:0 0 20px rgba(245,184,0,.4)"><div class="bct">Dec · ₹22.4L 🔥 Best!</div></div>
+      </div>
+      <div class="bc-labels"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="card" style="display:flex;flex-direction:column;gap:0;">
+      <div class="card-title">Key Metrics</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="padding:14px;background:rgba(245,184,0,.07);border:1px solid rgba(245,184,0,.15);border-radius:12px;">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Avg Monthly Collection</div>
+          <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--gold)">₹13.5L</div>
+        </div>
+        <div style="padding:14px;background:rgba(0,212,160,.07);border:1px solid rgba(0,212,160,.15);border-radius:12px;">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">H2 vs H1 Growth</div>
+          <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--teal)">+34.6%</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px">₹68.9L → ₹92.7L</div>
+        </div>
+        <div style="padding:14px;background:rgba(144,96,255,.07);border:1px solid rgba(144,96,255,.15);border-radius:12px;">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Q1 → Q4 Growth</div>
+          <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--violet)">+78%</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px">₹31.2L → ₹55.7L</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Top clients -->
+    <div class="card">
+      <div class="card-title">Top Clients by Revenue</div>
+      <table class="tbl">
+        <thead><tr><th>Client</th><th>Collected</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span style="color:var(--gold);font-weight:600">Hero Fincorp</span></td>
+            <td class="mono">₹50.6L</td>
+            <td><span class="pill-tag" style="background:rgba(245,184,0,.15);color:var(--gold)">Enterprise 👑</span></td>
+          </tr>
+          <tr>
+            <td>Rapido (Roppen)</td>
+            <td class="mono">₹9.6L</td>
+            <td><span class="pill-tag" style="background:rgba(41,182,246,.12);color:var(--sky)">Logo</span></td>
+          </tr>
+          <tr>
+            <td>Mufin Green Finance</td>
+            <td class="mono">₹11.2L</td>
+            <td><span class="pill-tag" style="background:rgba(0,212,160,.12);color:var(--teal)">NBFC</span></td>
+          </tr>
+          <tr>
+            <td>Adi Chitragupta Finance</td>
+            <td class="mono">₹6.9L</td>
+            <td><span class="pill-tag" style="background:rgba(0,212,160,.12);color:var(--teal)">Finance</span></td>
+          </tr>
+          <tr>
+            <td>ACFL (SIS Company)</td>
+            <td class="mono">₹7L+ ARR</td>
+            <td><span class="pill-tag" style="background:rgba(144,96,255,.15);color:var(--violet)">Enterprise</span></td>
+          </tr>
+          <tr>
+            <td>Tripta Technologies</td>
+            <td class="mono">₹4.3L</td>
+            <td><span class="pill-tag" style="background:rgba(41,182,246,.12);color:var(--sky)">Tech</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Quarterly breakdown -->
+    <div class="card">
+      <div class="card-title">Quarterly Breakdown</div>
+      <div class="hbar-list" style="margin-top:8px">
+        <div class="hbar-row">
+          <div class="hbar-label">Q1</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:56%;background:rgba(245,184,0,.35);color:rgba(255,255,255,.7)">₹31.2L</div></div>
+          <div class="hbar-val" style="color:var(--muted)">₹31.2L</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Q2</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:68%;background:rgba(245,184,0,.45);color:rgba(255,255,255,.7)">₹37.7L</div></div>
+          <div class="hbar-val" style="color:var(--muted)">₹37.7L</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Q3</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:67%;background:rgba(245,184,0,.45);color:rgba(255,255,255,.7)">₹37.1L</div></div>
+          <div class="hbar-val" style="color:var(--muted)">₹37.1L</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label hl">Q4 🔥</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--gold);color:#000">₹55.7L</div></div>
+          <div class="hbar-val" style="color:var(--gold)">₹55.7L</div>
+        </div>
+      </div>
+      <div style="margin-top:18px;padding:14px;background:rgba(255,90,31,.07);border:1px solid rgba(255,90,31,.2);border-radius:10px;">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Best single month</div>
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--orange)">December · ₹22.4L</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: REVENUE ══════ -->
+<div class="page" id="dp-revenue">
+  <div class="ph">
+    <div class="ph-eyebrow">Revenue Analysis</div>
+    <div class="ph-title">₹1.62 Crore — Built from Zero</div>
+    <div class="ph-sub">393 payments · 104 clients · Every rupee sourced fresh since May 2024</div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi gold"><div class="kpi-icon">📥</div><div class="kpi-label">Total Collected 2025</div><div class="kpi-val" style="color:var(--gold)">₹1.62Cr</div><div class="kpi-change up">↑ 393 transactions</div></div>
+    <div class="kpi teal"><div class="kpi-icon">📅</div><div class="kpi-label">Avg Monthly</div><div class="kpi-val" style="color:var(--teal)">₹13.5L</div><div class="kpi-change up">↑ Dec best: ₹22.4L</div></div>
+    <div class="kpi violet"><div class="kpi-icon">📈</div><div class="kpi-label">H2 vs H1 Growth</div><div class="kpi-val" style="color:var(--violet)">+34.6%</div><div class="kpi-change up">↑ ₹68.9L → ₹92.7L</div></div>
+    <div class="kpi rose"><div class="kpi-icon">🚀</div><div class="kpi-label">Q1 → Q4 Growth</div><div class="kpi-val" style="color:var(--rose)">+78%</div><div class="kpi-change up">↑ ₹31.2L → ₹55.7L</div></div>
+  </div>
+
+  <div class="card span2" style="margin-bottom:16px">
+    <div class="card-title">Monthly Revenue Trend · 2025 <span class="badge" style="background:rgba(245,184,0,.12);color:var(--gold)">Hover bars for details</span></div>
+    <div class="bar-chart" style="height:160px">
+      <div class="bc" style="height:31%;background:rgba(245,184,0,.25)"><div class="bct">Jan · ₹6,89,516</div></div>
+      <div class="bc" style="height:82%;background:rgba(245,184,0,.5)"><div class="bct">Feb · ₹18,21,037</div></div>
+      <div class="bc" style="height:27%;background:rgba(245,184,0,.25)"><div class="bct">Mar · ₹6,10,381</div></div>
+      <div class="bc" style="height:52%;background:rgba(245,184,0,.38)"><div class="bct">Apr · ₹11,61,622</div></div>
+      <div class="bc" style="height:71%;background:rgba(245,184,0,.48)"><div class="bct">May · ₹15,86,915</div></div>
+      <div class="bc" style="height:46%;background:rgba(245,184,0,.35)"><div class="bct">Jun · ₹10,19,639</div></div>
+      <div class="bc" style="height:49%;background:rgba(245,184,0,.35)"><div class="bct">Jul · ₹10,89,363</div></div>
+      <div class="bc" style="height:71%;background:rgba(245,184,0,.48)"><div class="bct">Aug · ₹15,97,572</div></div>
+      <div class="bc" style="height:46%;background:rgba(245,184,0,.35)"><div class="bct">Sep · ₹10,18,794</div></div>
+      <div class="bc" style="height:65%;background:rgba(245,184,0,.45)"><div class="bct">Oct · ₹14,64,428</div></div>
+      <div class="bc" style="height:84%;background:rgba(245,184,0,.58)"><div class="bct">Nov · ₹18,68,938</div></div>
+      <div class="bc" style="height:100%;background:var(--gold);box-shadow:0 0 30px rgba(245,184,0,.5)"><div class="bct">Dec · ₹22,35,454 🔥 Best!</div></div>
+    </div>
+    <div class="bc-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">H1 vs H2 Comparison</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+        <div style="padding:16px;background:rgba(255,255,255,.04);border-radius:12px;text-align:center">
+          <div style="font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase">H1 (Jan–Jun)</div>
+          <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--muted)">₹68.9L</div>
+        </div>
+        <div style="padding:16px;background:rgba(245,184,0,.08);border:1px solid rgba(245,184,0,.2);border-radius:12px;text-align:center">
+          <div style="font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase">H2 (Jul–Dec)</div>
+          <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--gold)">₹92.7L</div>
+        </div>
+      </div>
+      <div style="padding:14px;background:rgba(0,212,160,.07);border:1px solid rgba(0,212,160,.2);border-radius:10px;font-size:13px;color:var(--muted);line-height:1.6">
+        📈 H2 was <strong style="color:var(--teal)">₹23.8L stronger</strong> than H1 — a 34.6% acceleration showing the book compounding as client base grew.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2026 Momentum (Hero Fincorp)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+        <div style="padding:14px;background:rgba(255,255,255,.04);border-radius:10px;text-align:center">
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Full Year 2025</div>
+          <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--muted)">₹50.6L</div>
+        </div>
+        <div style="padding:14px;background:rgba(255,90,31,.08);border:1px solid rgba(255,90,31,.2);border-radius:10px;text-align:center">
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Jan–Feb 2026 only</div>
+          <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--orange)">₹42.7L</div>
+        </div>
+      </div>
+      <div style="padding:12px 14px;background:rgba(255,90,31,.06);border:1px solid rgba(255,90,31,.15);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.6">
+        🚀 In just 2 months of 2026, Hero Fincorp has already paid <strong style="color:var(--orange)">84% of what they paid in all of 2025</strong>. Account still accelerating.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: CLIENTS ══════ -->
+<div class="page" id="dp-clients">
+  <div class="ph">
+    <div class="ph-eyebrow">Client Portfolio</div>
+    <div class="ph-title">104 Clients — All From Scratch</div>
+    <div class="ph-sub">Built entirely fresh since May 2024. 6 new clients onboarded every month on average.</div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi gold"><div class="kpi-icon">🏢</div><div class="kpi-label">Total Active Clients</div><div class="kpi-val" style="color:var(--gold)">104</div><div class="kpi-change up">↑ All acquired fresh</div></div>
+    <div class="kpi teal"><div class="kpi-icon">📅</div><div class="kpi-label">Acquisition Velocity</div><div class="kpi-val" style="color:var(--teal)">6/mo</div><div class="kpi-change neutral">New clients per month</div></div>
+    <div class="kpi violet"><div class="kpi-icon">👑</div><div class="kpi-label">Largest Client MRR</div><div class="kpi-val" style="color:var(--violet)">₹23L</div><div class="kpi-change neutral">Hero Fincorp</div></div>
+    <div class="kpi rose"><div class="kpi-icon">💎</div><div class="kpi-label">Avg Deal Size</div><div class="kpi-val" style="color:var(--rose)">₹41.1K</div><div class="kpi-change up">↑ #1 on team</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Enterprise & Logo Wins <span class="badge" style="background:rgba(245,184,0,.12);color:var(--gold)">Key accounts</span></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(245,184,0,.15);border:1px solid rgba(245,184,0,.3)">👑</div>
+          <div class="tl-content">
+            <div class="tl-title" style="color:var(--gold)">Hero Fincorp Limited</div>
+            <div class="tl-sub">Unolo's largest enterprise client ever. ~13,000 field users across 4 verticals. Onboarded April 2025, still expanding.</div>
+            <div class="tl-meta" style="color:var(--gold)">₹23L MRR · ₹2.76Cr ARR · ₹200/user</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(41,182,246,.12);border:1px solid rgba(41,182,246,.25)">🏢</div>
+          <div class="tl-content">
+            <div class="tl-title" style="color:var(--sky)">ACFL (SIS Company)</div>
+            <div class="tl-sub">Major enterprise win in security & facility services sector. One of the largest conglomerates in the space.</div>
+            <div class="tl-meta" style="color:var(--sky)">₹7L+ ARR · Enterprise deal</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(0,212,160,.1);border:1px solid rgba(0,212,160,.25)">🛵</div>
+          <div class="tl-content">
+            <div class="tl-title" style="color:var(--teal)">Rapido (Roppen Transportation)</div>
+            <div class="tl-sub">Major mobility platform. High-volume field operations use case.</div>
+            <div class="tl-meta" style="color:var(--teal)">₹9.6L collected 2025</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(0,212,160,.1);border:1px solid rgba(0,212,160,.25)">🌱</div>
+          <div class="tl-content">
+            <div class="tl-title" style="color:var(--teal)">Mufin Green Finance</div>
+            <div class="tl-sub">EV finance NBFC with large field collection team.</div>
+            <div class="tl-meta" style="color:var(--teal)">₹11.2L collected 2025</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(144,96,255,.1);border:1px solid rgba(144,96,255,.25)">⚙️</div>
+          <div class="tl-content">
+            <div class="tl-title" style="color:var(--violet)">Kirloskar</div>
+            <div class="tl-sub">Marquee logo win. Industrial conglomerate with national field service operations.</div>
+            <div class="tl-meta" style="color:var(--violet)">Logo client · Enterprise</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(144,96,255,.1);border:1px solid rgba(144,96,255,.25)">💳</div>
+          <div class="tl-content">
+            <div class="tl-title" style="color:var(--violet)">Annapurna Finance</div>
+            <div class="tl-sub">Microfinance institution with large rural field force.</div>
+            <div class="tl-meta" style="color:var(--violet)">Enterprise · Onboarded Aug 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">New Clients by Quarter 2025</div>
+      <div class="hbar-list" style="margin-bottom:18px">
+        <div class="hbar-row">
+          <div class="hbar-label">Q1</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:rgba(245,184,0,.3);color:rgba(255,255,255,.7)">26 clients onboarded</div></div>
+          <div class="hbar-val" style="color:var(--muted)">26</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Q2</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:65%;background:rgba(245,184,0,.3);color:rgba(255,255,255,.7)">17 clients</div></div>
+          <div class="hbar-val" style="color:var(--muted)">17</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Q3</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:54%;background:rgba(245,184,0,.3);color:rgba(255,255,255,.7)">14 clients</div></div>
+          <div class="hbar-val" style="color:var(--muted)">14</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Q4</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:73%;background:rgba(245,184,0,.4);color:rgba(255,255,255,.7)">19 clients</div></div>
+          <div class="hbar-val" style="color:var(--muted)">19</div>
+        </div>
+      </div>
+
+      <div class="testimony-card">
+        <div class="tc-quote">"You are really good at such trainings, <em>Shashwat</em> 👍"</div>
+        <div class="tc-source">
+          <div class="tc-av">🏢</div>
+          <div>
+            <div class="tc-name">Stuti Priya</div>
+            <div class="tc-role">Hero Fincorp Limited · During Onboarding & Demo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: CHURN ══════ -->
+<div class="page" id="dp-churn">
+  <div class="ph">
+    <div class="ph-eyebrow">Churn & Retention · 2025</div>
+    <div class="ph-title">Lowest Churn on the Team</div>
+    <div class="ph-sub">Despite the newest book — best retention rate across all active sales reps.</div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi teal"><div class="kpi-icon">✅</div><div class="kpi-label">Revenue Churn Rate</div><div class="kpi-val" style="color:var(--teal)">5.7%</div><div class="kpi-change up">↑ Team best</div></div>
+    <div class="kpi gold"><div class="kpi-icon">📊</div><div class="kpi-label">Churned Accounts</div><div class="kpi-val" style="color:var(--gold)">36</div><div class="kpi-change neutral">of 104 total</div></div>
+    <div class="kpi violet"><div class="kpi-icon">💸</div><div class="kpi-label">Revenue Lost to Churn</div><div class="kpi-val" style="color:var(--violet)">₹9.2L</div><div class="kpi-change neutral">vs Sahil's ₹61L</div></div>
+    <div class="kpi rose"><div class="kpi-icon">🏆</div><div class="kpi-label">Team Ranking</div><div class="kpi-val" style="color:var(--rose)">#1</div><div class="kpi-change up">↑ Best retention</div></div>
+  </div>
+
+  <div class="grid-1-2">
+    <div class="card">
+      <div class="card-title">Churn Rate</div>
+      <div style="text-align:center;padding:20px 0">
+        <div style="font-family:'Syne',sans-serif;font-size:72px;font-weight:800;color:var(--teal);line-height:1;text-shadow:0 0 40px rgba(0,212,160,.4)">5.7%</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Revenue Churn Rate 2025</div>
+        <div style="display:inline-block;margin-top:10px;padding:5px 14px;border-radius:99px;background:rgba(0,212,160,.12);border:1px solid rgba(0,212,160,.3);font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.5px">TEAM BEST</div>
+      </div>
+      <div style="padding:14px;background:rgba(0,212,160,.06);border:1px solid rgba(0,212,160,.15);border-radius:10px;font-size:13px;color:var(--muted);line-height:1.6">
+        💡 Newest book → least time to build client loyalty → yet <strong style="color:var(--teal)">best retention rate</strong>. This is relationship quality, not tenure.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Revenue Churn Rate — Team Comparison</div>
+      <div class="hbar-list">
+        <div class="hbar-row">
+          <div class="hbar-label hl">Shashwat ✦</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:37%;background:var(--teal);color:#001a13">5.7%</div></div>
+          <div class="hbar-val" style="color:var(--teal)">5.7%</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Puneet</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:57%;background:rgba(255,255,255,.15);color:rgba(255,255,255,.6)">8.9%</div></div>
+          <div class="hbar-val" style="color:var(--muted)">8.9%</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Sameer</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:70%;background:rgba(255,255,255,.15);color:rgba(255,255,255,.6)">10.8%</div></div>
+          <div class="hbar-val" style="color:var(--muted)">10.8%</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Ananya</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:96%;background:rgba(255,90,31,.3);color:rgba(255,255,255,.6)">14.9%</div></div>
+          <div class="hbar-val" style="color:var(--muted)">14.9%</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Sahil</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:rgba(244,63,94,.35);color:rgba(255,255,255,.6)">15.5%</div></div>
+          <div class="hbar-val" style="color:var(--muted)">15.5%</div>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <table class="tbl">
+          <thead><tr><th>Rep</th><th>Churned ₹</th><th>Total ₹</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--teal);font-weight:600">Shashwat ✦</td><td class="mono">₹9.2L</td><td class="mono">₹1.62Cr</td><td><span class="pill-tag" style="background:rgba(0,212,160,.15);color:var(--teal)">5.7% ✦</span></td></tr>
+            <tr><td>Puneet</td><td class="mono">₹26.1L</td><td class="mono">₹2.93Cr</td><td><span class="pill-tag" style="background:rgba(255,255,255,.06);color:var(--muted)">8.9%</span></td></tr>
+            <tr><td>Sameer</td><td class="mono">₹20.3L</td><td class="mono">₹1.88Cr</td><td><span class="pill-tag" style="background:rgba(255,255,255,.06);color:var(--muted)">10.8%</span></td></tr>
+            <tr><td>Ananya</td><td class="mono">₹7.9L</td><td class="mono">₹53.1L</td><td><span class="pill-tag" style="background:rgba(255,255,255,.06);color:var(--muted)">14.9%</span></td></tr>
+            <tr><td>Sahil</td><td class="mono">₹61.0L</td><td class="mono">₹3.95Cr</td><td><span class="pill-tag" style="background:rgba(244,63,94,.12);color:var(--rose)">15.5%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: DEALS ══════ -->
+<div class="page" id="dp-deals">
+  <div class="ph">
+    <div class="ph-eyebrow">Deal Quality & Pricing Power</div>
+    <div class="ph-title">Not Just More Deals — Better Deals</div>
+    <div class="ph-sub">Highest avg deal size on the team. Pricing held firm even in high-pressure enterprise negotiations.</div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi violet"><div class="kpi-icon">💰</div><div class="kpi-label">Avg Deal Size</div><div class="kpi-val" style="color:var(--violet)">₹41.1K</div><div class="kpi-change up">↑ #1 on team</div></div>
+    <div class="kpi gold"><div class="kpi-icon">📊</div><div class="kpi-label">Median Deal Size</div><div class="kpi-val" style="color:var(--gold)">₹13.5K</div><div class="kpi-change up">↑ #2 on team</div></div>
+    <div class="kpi teal"><div class="kpi-icon">👤</div><div class="kpi-label">HFC Price / User</div><div class="kpi-val" style="color:var(--teal)">₹200</div><div class="kpi-change neutral">Strong enterprise rate</div></div>
+    <div class="kpi rose"><div class="kpi-icon">📦</div><div class="kpi-label">Payments Received</div><div class="kpi-val" style="color:var(--rose)">393</div><div class="kpi-change neutral">Across 104 clients</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Avg Deal Size — All Reps 2025</div>
+      <div class="hbar-list">
+        <div class="hbar-row">
+          <div class="hbar-label" style="color:var(--violet);font-weight:700">Shashwat ✦</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--violet);color:#fff">₹41,128</div></div>
+          <div class="hbar-val" style="color:var(--violet)">₹41.1K</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Puneet</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:67.6%;background:rgba(144,96,255,.25);color:rgba(255,255,255,.6)">₹27,830</div></div>
+          <div class="hbar-val" style="color:var(--muted)">₹27.8K</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Ananya</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:62.7%;background:rgba(144,96,255,.2);color:rgba(255,255,255,.6)">₹25,787</div></div>
+          <div class="hbar-val" style="color:var(--muted)">₹25.8K</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Sameer</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:59.2%;background:rgba(144,96,255,.18);color:rgba(255,255,255,.6)">₹24,360</div></div>
+          <div class="hbar-val" style="color:var(--muted)">₹24.4K</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-label">Sahil</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:58.1%;background:rgba(144,96,255,.16);color:rgba(255,255,255,.6)">₹23,881</div></div>
+          <div class="hbar-val" style="color:var(--muted)">₹23.9K</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:12px 14px;background:rgba(144,96,255,.08);border:1px solid rgba(144,96,255,.2);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.6">
+        📌 Shashwat's avg deal size is <strong style="color:var(--violet)">47% higher than Puneet</strong> and <strong style="color:var(--violet)">72% higher than Sahil</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hero Fincorp Pricing Story</div>
+      <div style="padding:20px;background:rgba(245,184,0,.07);border:1px solid rgba(245,184,0,.2);border-radius:14px;margin-bottom:14px">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px">Price per user per month</div>
+        <div style="font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:var(--gold);line-height:1">₹200</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6">Locked despite intense negotiation from the client. Enterprise deals at this scale often see significant price erosion — this one didn't.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="padding:14px;background:rgba(255,255,255,.04);border-radius:10px;text-align:center">
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Users</div>
+          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800">~13,000</div>
+        </div>
+        <div style="padding:14px;background:rgba(245,184,0,.08);border:1px solid rgba(245,184,0,.15);border-radius:10px;text-align:center">
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">MRR</div>
+          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--gold)">₹23L+</div>
+        </div>
+        <div style="padding:14px;background:rgba(255,255,255,.04);border-radius:10px;text-align:center">
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">ARR</div>
+          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800">₹2.76Cr</div>
+        </div>
+        <div style="padding:14px;background:rgba(0,212,160,.07);border:1px solid rgba(0,212,160,.15);border-radius:10px;text-align:center">
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Verticals</div>
+          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--teal)">4</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: TEAM ══════ -->
+<div class="page" id="dp-team">
+  <div class="ph">
+    <div class="ph-eyebrow">Team Comparison · 2025</div>
+    <div class="ph-title">#1 Revenue Per Month of Tenure</div>
+    <div class="ph-sub">The only fair way to compare: revenue generated per month of experience. Shashwat ranks first.</div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi gold"><div class="kpi-icon">🥇</div><div class="kpi-label">Team Rank (Rev/Tenure)</div><div class="kpi-val" style="color:var(--gold)">#1</div><div class="kpi-change up">↑ ₹8.51L/month</div></div>
+    <div class="kpi teal"><div class="kpi-icon">📅</div><div class="kpi-label">My Tenure</div><div class="kpi-val" style="color:var(--teal)">19 mo</div><div class="kpi-change neutral">vs Sahil: 63 months</div></div>
+    <div class="kpi violet"><div class="kpi-icon">💰</div><div class="kpi-label">2025 Revenue</div><div class="kpi-val" style="color:var(--violet)">₹1.62Cr</div><div class="kpi-change neutral">4th raw, 1st normalised</div></div>
+    <div class="kpi rose"><div class="kpi-icon">🔄</div><div class="kpi-label">Churn Rate</div><div class="kpi-val" style="color:var(--rose)">5.7%</div><div class="kpi-change up">↑ Team best</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Revenue per Month of Tenure — Normalised Leaderboard <span class="badge" style="background:rgba(245,184,0,.12);color:var(--gold)">The fair comparison</span></div>
+    <table class="tbl">
+      <thead><tr><th>Rank</th><th>Rep</th><th>Tenure</th><th>2025 Revenue</th><th>Rev / Month Tenure</th><th>Churn Rate</th></tr></thead>
+      <tbody>
+        <tr style="background:rgba(245,184,0,.05)">
+          <td><div class="rank-badge" style="background:rgba(245,184,0,.2);color:var(--gold)">1</div></td>
+          <td><strong style="color:var(--gold)">Shashwat ✦</strong></td>
+          <td class="mono">19 mo</td>
+          <td class="mono">₹1.62Cr</td>
+          <td class="mono" style="color:var(--gold);font-weight:600">₹8.51L / mo</td>
+          <td><span class="pill-tag" style="background:rgba(0,212,160,.15);color:var(--teal)">5.7% ✦</span></td>
+        </tr>
+        <tr>
+          <td><div class="rank-badge" style="background:rgba(255,255,255,.07);color:var(--muted)">2</div></td>
+          <td>Puneet</td>
+          <td class="mono">35 mo</td>
+          <td class="mono">₹2.93Cr</td>
+          <td class="mono" style="color:var(--muted)">₹8.36L / mo</td>
+          <td><span class="pill-tag" style="background:rgba(255,255,255,.06);color:var(--muted)">8.9%</span></td>
+        </tr>
+        <tr>
+          <td><div class="rank-badge" style="background:rgba(255,255,255,.07);color:var(--muted)">3</div></td>
+          <td>Sahil</td>
+          <td class="mono">63 mo</td>
+          <td class="mono">₹3.95Cr</td>
+          <td class="mono" style="color:var(--muted)">₹6.26L / mo</td>
+          <td><span class="pill-tag" style="background:rgba(244,63,94,.1);color:var(--rose)">15.5%</span></td>
+        </tr>
+        <tr>
+          <td><div class="rank-badge" style="background:rgba(255,255,255,.07);color:var(--muted)">4</div></td>
+          <td>Sameer</td>
+          <td class="mono">47 mo</td>
+          <td class="mono">₹1.88Cr</td>
+          <td class="mono" style="color:var(--muted)">₹3.99L / mo</td>
+          <td><span class="pill-tag" style="background:rgba(255,255,255,.06);color:var(--muted)">10.8%</span></td>
+        </tr>
+        <tr>
+          <td><div class="rank-badge" style="background:rgba(255,255,255,.07);color:var(--muted)">5</div></td>
+          <td>Ananya</td>
+          <td class="mono">23 mo</td>
+          <td class="mono">₹53.1L</td>
+          <td class="mono" style="color:var(--muted)">₹2.31L / mo</td>
+          <td><span class="pill-tag" style="background:rgba(255,255,255,.06);color:var(--muted)">14.9%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Raw Revenue 2025 (all reps)</div>
+      <div class="hbar-list">
+        <div class="hbar-row"><div class="hbar-label">Sahil</div><div class="hbar-track"><div class="hbar-fill" style="width:100%;background:rgba(255,255,255,.15);color:rgba(255,255,255,.6)">₹3.95Cr</div></div><div class="hbar-val" style="color:var(--muted)">₹3.95Cr</div></div>
+        <div class="hbar-row"><div class="hbar-label">Puneet</div><div class="hbar-track"><div class="hbar-fill" style="width:74%;background:rgba(255,255,255,.15);color:rgba(255,255,255,.6)">₹2.93Cr</div></div><div class="hbar-val" style="color:var(--muted)">₹2.93Cr</div></div>
+        <div class="hbar-row"><div class="hbar-label">Sameer</div><div class="hbar-track"><div class="hbar-fill" style="width:48%;background:rgba(255,255,255,.15);color:rgba(255,255,255,.6)">₹1.88Cr</div></div><div class="hbar-val" style="color:var(--muted)">₹1.88Cr</div></div>
+        <div class="hbar-row"><div class="hbar-label hl">Shashwat ✦</div><div class="hbar-track"><div class="hbar-fill" style="width:41%;background:var(--gold);color:#000">₹1.62Cr</div></div><div class="hbar-val" style="color:var(--gold)">₹1.62Cr</div></div>
+        <div class="hbar-row"><div class="hbar-label">Ananya</div><div class="hbar-track"><div class="hbar-fill" style="width:13%;background:rgba(255,255,255,.12);color:rgba(255,255,255,.6)">₹53L</div></div><div class="hbar-val" style="color:var(--muted)">₹53.1L</div></div>
+      </div>
+      <div style="margin-top:14px;padding:12px;background:rgba(255,255,255,.04);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.55">
+        Raw rank: 4th. But Sahil has 3.3× more tenure. Puneet has 1.8×. <strong style="color:var(--text)">On a per-month basis, Shashwat ranks #1.</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Revenue per Tenure Month (normalised)</div>
+      <div class="hbar-list">
+        <div class="hbar-row"><div class="hbar-label hl">Shashwat ✦</div><div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--gold);color:#000">₹8.51L</div></div><div class="hbar-val" style="color:var(--gold)">₹8.51L</div></div>
+        <div class="hbar-row"><div class="hbar-label">Puneet</div><div class="hbar-track"><div class="hbar-fill" style="width:98%;background:rgba(255,255,255,.15);color:rgba(255,255,255,.6)">₹8.36L</div></div><div class="hbar-val" style="color:var(--muted)">₹8.36L</div></div>
+        <div class="hbar-row"><div class="hbar-label">Sahil</div><div class="hbar-track"><div class="hbar-fill" style="width:73.6%;background:rgba(255,255,255,.15);color:rgba(255,255,255,.6)">₹6.26L</div></div><div class="hbar-val" style="color:var(--muted)">₹6.26L</div></div>
+        <div class="hbar-row"><div class="hbar-label">Sameer</div><div class="hbar-track"><div class="hbar-fill" style="width:46.9%;background:rgba(255,255,255,.12);color:rgba(255,255,255,.6)">₹3.99L</div></div><div class="hbar-val" style="color:var(--muted)">₹3.99L</div></div>
+        <div class="hbar-row"><div class="hbar-label">Ananya</div><div class="hbar-track"><div class="hbar-fill" style="width:27.1%;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6)">₹2.31L</div></div><div class="hbar-val" style="color:var(--muted)">₹2.31L</div></div>
+      </div>
+      <div style="margin-top:14px;padding:12px;background:rgba(245,184,0,.07);border:1px solid rgba(245,184,0,.15);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.55">
+        🏆 On a per-tenure basis, Shashwat leads at <strong style="color:var(--gold)">₹8.51L per month of experience</strong> — proving the highest output rate on the team.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: PIPELINE ══════ -->
+<div class="page" id="dp-pipeline">
+  <div class="ph">
+    <div class="ph-eyebrow">2026 Vision & Pipeline</div>
+    <div class="ph-title">New Streams. Bigger Bets.</div>
+    <div class="ph-sub">Active enterprise targets, new revenue channels, and an account base that's still compounding.</div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi gold"><div class="kpi-icon">🚀</div><div class="kpi-label">HFC · Jan–Feb 2026</div><div class="kpi-val" style="color:var(--gold)">₹42.7L</div><div class="kpi-change up">↑ Still accelerating</div></div>
+    <div class="kpi teal"><div class="kpi-icon">🔗</div><div class="kpi-label">New Channel</div><div class="kpi-val" style="color:var(--teal)">Affiliate</div><div class="kpi-change neutral">Non-direct inbound</div></div>
+    <div class="kpi violet"><div class="kpi-icon">📤</div><div class="kpi-label">Strategy</div><div class="kpi-val" style="color:var(--violet)">Outbound</div><div class="kpi-change neutral">Enterprise BFSI</div></div>
+    <div class="kpi rose"><div class="kpi-icon">🎯</div><div class="kpi-label">Pipeline Targets</div><div class="kpi-val" style="color:var(--rose)">3+</div><div class="kpi-change neutral">Active conversations</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Active Pipeline — 2026 Targets</div>
+      <div class="pipeline">
+        <div class="pl-item">
+          <div class="pl-dot" style="background:var(--gold)"></div>
+          <div class="pl-name">Hero Home Finance</div>
+          <div class="pl-stage" style="background:rgba(245,184,0,.12);color:var(--gold)">Active</div>
+          <div class="pl-size">NBFC · Large field force</div>
+        </div>
+        <div class="pl-item">
+          <div class="pl-dot" style="background:var(--teal)"></div>
+          <div class="pl-name">Amazon India</div>
+          <div class="pl-stage" style="background:rgba(0,212,160,.12);color:var(--teal)">In talks</div>
+          <div class="pl-size">Logistics · Enterprise</div>
+        </div>
+        <div class="pl-item">
+          <div class="pl-dot" style="background:var(--violet)"></div>
+          <div class="pl-name">Shree Ram Finance</div>
+          <div class="pl-stage" style="background:rgba(144,96,255,.12);color:var(--violet)">Prospecting</div>
+          <div class="pl-size">NBFC · Finance</div>
+        </div>
+        <div class="pl-item" style="border-style:dashed;opacity:.6">
+          <div class="pl-dot" style="background:var(--muted)"></div>
+          <div class="pl-name">+ More in progress</div>
+          <div class="pl-stage" style="background:rgba(255,255,255,.06);color:var(--muted)">TBD</div>
+          <div class="pl-size">Multiple sectors</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2026 Strategy Goals</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="padding:16px;background:rgba(0,212,160,.07);border:1px solid rgba(0,212,160,.18);border-radius:12px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="font-size:20px">🔗</span>
+            <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--teal)">Affiliate Revenue Stream</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.55">Build a structured affiliate programme to drive inbound revenue through partner networks — a completely new non-direct channel for Unolo.</div>
+        </div>
+        <div style="padding:16px;background:rgba(144,96,255,.07);border:1px solid rgba(144,96,255,.18);border-radius:12px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="font-size:20px">📤</span>
+            <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--violet)">Outbound Enterprise Motion</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.55">Targeting high-ACV segments in BFSI, logistics & healthcare with a systematic repeatable outbound process — moving beyond inbound-only.</div>
+        </div>
+        <div style="padding:16px;background:rgba(245,184,0,.07);border:1px solid rgba(245,184,0,.18);border-radius:12px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="font-size:20px">📈</span>
+            <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--gold)">HFC Account Expansion</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.55">Hero Fincorp already at ₹42.7L in just Jan–Feb 2026. Continue expanding verticals and user base within the account.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  document.querySelector('.main').scrollTop = 0;
+}
+</script>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VIEW 3: STOCK ══ -->
+<div class="view" id="view-stock">
+  <div class="vs">
+  <div class="stock-inner">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:#0E0E1A;border:1px solid rgba(255,255,255,.08);border-radius:18px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#F5B800,#FF5A1F);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#000;flex-shrink:0">SA</div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:1px;">SHASHWAT.NSE</div>
+          <div style="font-size:12px;color:rgba(238,232,255,.4);margin-top:3px;">Shashwat Ahuja · Sales Rep · Unolo · Listed May 2024</div>
+        </div>
+        <span style="font-size:11px;padding:4px 12px;border-radius:99px;background:rgba(0,212,160,.15);border:1px solid rgba(0,212,160,.3);color:#00D4A0;font-weight:600;">STRONG BUY</span>
+      </div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:30px;font-weight:800;text-align:right;">₹1.62 Cr</div>
+        <div style="font-size:13px;color:#00D4A0;margin-top:3px;text-align:right;">▲ +34.6% FY2025</div>
+      </div>
+    </div>
+
+    <div class="vs skpi">
+      <div class="vs kc"><div class="vs kl">Revenue FY25</div><div class="vs kv" style="color:#F5B800">₹1.62Cr</div><div class="vs ks">+78% Q1→Q4</div></div>
+      <div class="vs kc"><div class="vs kl">Churn rate</div><div class="vs kv" style="color:#00D4A0">5.7%</div><div class="vs ks">Team best</div></div>
+      <div class="vs kc"><div class="vs kl">Avg deal size</div><div class="vs kv" style="color:#9060FF">₹41.1K</div><div class="vs ks">#1 on team</div></div>
+      <div class="vs kc"><div class="vs kl">Book age</div><div class="vs kv" style="color:#38BDF8">19 mo</div><div class="vs ks">Built from zero</div></div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,rgba(0,212,160,.08),rgba(0,212,160,.03));border:2px solid rgba(0,212,160,.3);border-radius:16px;padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <div>
+        <div style="font-size:10px;color:rgba(238,232,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Employer ROI</div>
+        <div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#00D4A0;">~10.5x</div>
+        <div style="font-size:12px;color:rgba(238,232,255,.4);margin-top:4px;">Every ₹1 invested → ₹10.5 in revenue</div>
+      </div>
+      <div style="font-size:13px;color:rgba(238,232,255,.55);max-width:360px;line-height:1.65;">At 19 months tenure with ₹1.62Cr in collections, this asset delivers one of the highest return ratios on the team — and the trajectory is still accelerating. Q4 alone hit ₹55.7L, a 78% jump from Q1.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px;">
+      <div style="background:#0E0E1A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 22px;">
+        <div style="font-size:10px;color:rgba(238,232,255,.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-weight:600;">Revenue FY2025 monthly (₹L) — hover bars</div>
+        <div style="position:relative;height:160px;"><canvas id="s3rc"></canvas></div>
+      </div>
+      <div style="background:#0E0E1A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 22px;">
+        <div style="font-size:10px;color:rgba(238,232,255,.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-weight:600;">Fundamentals</div>
+        <div style="display:flex;flex-direction:column;">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="font-size:12px;color:rgba(238,232,255,.5);">Rev / tenure month</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#00D4A0;">₹8.51L</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="font-size:12px;color:rgba(238,232,255,.5);">Team rank (normalised)</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#00D4A0;">#1</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="font-size:12px;color:rgba(238,232,255,.5);">H2 growth vs H1</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#00D4A0;">+34.6%</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="font-size:12px;color:rgba(238,232,255,.5);">Largest client MRR</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#00D4A0;">₹23L</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="font-size:12px;color:rgba(238,232,255,.5);">Largest client ARR</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#00D4A0;">₹2.76Cr</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="font-size:12px;color:rgba(238,232,255,.5);">Active clients</span><span style="font-family:'DM Mono',monospace;font-size:12px;">104</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="font-size:12px;color:rgba(238,232,255,.5);">Revenue lost to churn</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#00D4A0;">₹9.2L</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;"><span style="font-size:12px;color:rgba(238,232,255,.5);">2026 pipeline</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#F5B800;">3+ targets</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px;">
+      <div style="background:#0E0E1A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 22px;">
+        <div style="font-size:10px;color:rgba(238,232,255,.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-weight:600;">Peer benchmark — rev per month of tenure (₹L)</div>
+        <div style="position:relative;height:140px;"><canvas id="s3pc"></canvas></div>
+      </div>
+      <div style="background:#0E0E1A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 22px;">
+        <div style="font-size:10px;color:rgba(238,232,255,.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-weight:600;">Analyst ratings</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px;text-align:center;"><div style="font-size:12px;font-weight:600;color:#00D4A0;margin-bottom:3px;">Outperform</div><div style="font-size:10px;color:rgba(238,232,255,.4);">Revenue curve</div></div>
+          <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px;text-align:center;"><div style="font-size:12px;font-weight:600;color:#00D4A0;margin-bottom:3px;">Best in class</div><div style="font-size:10px;color:rgba(238,232,255,.4);">Churn control</div></div>
+          <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px;text-align:center;"><div style="font-size:12px;font-weight:600;color:#00D4A0;margin-bottom:3px;">Premium</div><div style="font-size:10px;color:rgba(238,232,255,.4);">Deal pricing</div></div>
+          <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px;text-align:center;"><div style="font-size:12px;font-weight:600;color:#F5B800;margin-bottom:3px;">High upside</div><div style="font-size:10px;color:rgba(238,232,255,.4);">2026 pipeline</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-left:2px solid rgba(245,184,0,.5);padding:14px 18px;margin-bottom:14px;background:rgba(245,184,0,.04);border-radius:0 12px 12px 0;">
+      <div style="font-size:16px;font-style:italic;line-height:1.6;color:#EEE8FF;margin-bottom:8px;">"You are really good at such trainings, Shashwat 👍"</div>
+      <div style="font-size:12px;color:rgba(238,232,255,.4);">Stuti Priya · Hero Fincorp Limited · Client testimonial during onboarding &amp; demo</div>
+    </div>
+
+    <div style="background:#0E0E1A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 22px;margin-bottom:14px;">
+      <div style="font-size:10px;color:rgba(238,232,255,.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;font-weight:600;">Key holdings — top clients</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+        <div style="padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;"><div style="font-size:10px;color:rgba(238,232,255,.4);margin-bottom:5px;">Largest position</div><div style="font-size:13px;font-weight:600;color:#EEE8FF;margin-bottom:4px;">Hero Fincorp</div><div style="font-size:11px;color:#00D4A0;">₹23L MRR · 13K users</div></div>
+        <div style="padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;"><div style="font-size:10px;color:rgba(238,232,255,.4);margin-bottom:5px;">Enterprise win</div><div style="font-size:13px;font-weight:600;color:#EEE8FF;margin-bottom:4px;">ACFL (SIS)</div><div style="font-size:11px;color:#00D4A0;">₹7L+ ARR</div></div>
+        <div style="padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;"><div style="font-size:10px;color:rgba(238,232,255,.4);margin-bottom:5px;">Logo win</div><div style="font-size:13px;font-weight:600;color:#EEE8FF;margin-bottom:4px;">Rapido</div><div style="font-size:11px;color:#00D4A0;">₹9.6L collected</div></div>
+        <div style="padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;"><div style="font-size:10px;color:rgba(238,232,255,.4);margin-bottom:5px;">NBFC win</div><div style="font-size:13px;font-weight:600;color:#EEE8FF;margin-bottom:4px;">Mufin Finance</div><div style="font-size:11px;color:#00D4A0;">₹11.2L collected</div></div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;color:rgba(238,232,255,.25);text-align:center;padding:14px 0;">Performance report · All figures from Zoho Books + CRM · FY2025 · Unolo (Smartsense Technologies Pvt Ltd)</div>
+  </div>
+  </div>
+</div>
+
+<script>
+
+  // Fade-in
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('v'); }), {threshold:.1});
+  document.querySelectorAll('.fx').forEach(el => io.observe(el));
+
+  // Active dot
+  const secs = document.querySelectorAll('.vw section');
+  const dots = document.querySelectorAll('.dot');
+  const so = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ const i=Array.from(secs).indexOf(e.target); dots.forEach((d,j)=>d.classList.toggle('a',i===j)); } }), {threshold:.5});
+  secs.forEach(s => so.observe(s));
+
+  function go(i){ secs[i].scrollIntoView({behavior:'smooth'}); }
+
+</script>
+<script>
+
+function showPage(e, id) {
+  document.querySelectorAll('.vd .page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.vd .nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('dp-' + id).classList.add('active');
+  e.currentTarget.classList.add('active');
+  document.querySelector('.vd .main').scrollTop = 0;
+}
+
+</script>
+<script>
+function switchView(name, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  document.querySelectorAll('.tb-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('view-' + name).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Init stock charts
+const gc='rgba(255,255,255,.05)', tc='rgba(238,232,255,.35)';
+new Chart(document.getElementById('s3rc'),{
+  type:'bar',
+  data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets:[{data:[6.9,18.2,6.1,11.6,15.9,10.2,10.9,16.0,10.2,14.6,18.7,22.4],
+      backgroundColor:['#5DCAA5','#1D9E75','#5DCAA5','#1D9E75','#1D9E75','#5DCAA5','#5DCAA5','#1D9E75','#5DCAA5','#1D9E75','#1D9E75','#0F6E56'],
+      borderRadius:4,borderSkipped:false}]}},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' ₹'+c.raw+'L'}}},
+    scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10}}},
+             y:{grid:{color:gc},ticks:{color:tc,font:{size:10},callback:v=>'₹'+v+'L'},beginAtZero:true}}}
+});
+new Chart(document.getElementById('s3pc'),{
+  type:'bar',
+  data:{labels:['Shashwat','Puneet','Sahil','Sameer','Ananya'],
+    datasets:[{data:[8.51,8.36,6.26,3.99,2.31],
+      backgroundColor:['#0F6E56','#888780','#888780','#888780','#888780'],
+      borderRadius:4,borderSkipped:false}]}},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' ₹'+c.raw+'L/mo'}}},
+    scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10},callback:v=>'₹'+v+'L'},beginAtZero:true},
+             y:{grid:{display:false},ticks:{color:tc,font:{size:10}}}}}
+});
+</script>
+</body>
+</html>
